@@ -1,0 +1,29 @@
+[project]
+name = "veyra-reader"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Akshay Atam", email = "akshay.atam@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "kokoro-mlx[audio]>=0.1.4",
+    "numpy>=2.6.0",
+    "silero-vad>=6.3",
+    "sounddevice>=0.5.6",
+    "torch==2.15.0",
+]
+
+[project.scripts]
+veyra-reader = "veyra_reader:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
