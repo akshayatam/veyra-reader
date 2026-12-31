@@ -112,6 +112,81 @@ def ask_document(args: argparse.Namespace) -> None:
         print("\n[Insufficient document evidence]")
 
 
+def chat_document(args: argparse.Namespace) -> None:
+    from veyra_reader.llm.conversation import (
+        DocumentConversation,
+    )
+    from veyra_reader.llm.ollama import OllamaModel
+    from veyra_reader.llm.qa import DocumentQA
+    from veyra_reader.reader.state import ReadingStateStore
+
+    document = load_document(args.document)
+
+    state_path = (
+        Path.home()
+        / ".local/share/veyra-reader/reading_state.json"
+    )
+
+    store = ReadingStateStore(state_path)
+
+    index = (
+        args.at - 1
+        if args.at is not None
+        else store.load(document)
+    )
+
+    if index == len(document.segments):
+        index = len(document.segments) - 1
+
+    if not 0 <= index < len(document.segments):
+        raise ValueError("Reading position is out of range")
+
+    conversation = DocumentConversation(
+        document=document,
+        qa=DocumentQA(
+            OllamaModel(model=args.model)
+        ),
+        current_index=index,
+    )
+
+    print(f"\nVeyra — {document.title}")
+    print(f"Reading position: {index + 1}")
+    print("Ask questions about the document.")
+    print("Type /quit to exit.\n")
+
+    while True:
+        try:
+            question = input("You: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nConversation ended.")
+            break
+
+        if question.lower() in {"/quit", "/exit"}:
+            break
+
+        if not question:
+            continue
+
+        try:
+            result = conversation.ask(question)
+        except (RuntimeError, ValueError) as exc:
+            print(f"Error: {exc}")
+            continue
+
+        print(f"\nVeyra: {result.answer}")
+
+        if result.citations:
+            print(
+                "Sources: "
+                + ", ".join(result.citations)
+            )
+
+        if not result.supported:
+            print("[Insufficient document evidence]")
+
+        print()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="veyra-reader",
@@ -205,13 +280,32 @@ def main() -> None:
         default=3,
     )
 
+
+    chat_parser = subparsers.add_parser(
+        "chat",
+        help="Start a document-grounded conversation",
+    )
+
+    chat_parser.add_argument("document")
+
+    chat_parser.add_argument(
+        "--model",
+        default="qwen3:4b",
+    )
+
+    chat_parser.add_argument(
+        "--at",
+        type=int,
+        default=None,
+    )
+
     # Preserve the old CLI syntax:
     # veyra-reader samples/example.md
     argv = sys.argv[1:]
 
     if (
         argv
-        and argv[0] not in {"inspect", "read", "context", "ask", "-h", "--help"}
+        and argv[0] not in {"inspect", "read", "context", "ask", "chat", "-h", "--help"}
         and not argv[0].startswith("-")
     ):
         argv = ["inspect", *argv]
@@ -242,6 +336,15 @@ def main() -> None:
 
         try:
             ask_document(args)
+        except (RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
+
+    elif args.command == "chat":
+        if args.at is not None and args.at < 1:
+            parser.error("--at must be at least 1")
+
+        try:
+            chat_document(args)
         except (RuntimeError, ValueError) as exc:
             parser.error(str(exc))
 

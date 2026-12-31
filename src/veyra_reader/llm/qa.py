@@ -1,7 +1,12 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from veyra_reader.llm.base import LanguageModel
 from veyra_reader.reader.context import ReadingContext
+
+if TYPE_CHECKING:
+    from veyra_reader.llm.conversation import ConversationTurn
 
 
 ANSWER_SCHEMA = {
@@ -33,6 +38,10 @@ Rules:
    that directly support your answer.
 6. Keep the answer concise and conversational.
 7. Never invent segment IDs.
+8. Previous conversation provides conversational context only.
+   It is not documentary evidence.
+9. Every factual claim must be supported by the supplied
+   document excerpt, even during follow-up questions.
 """
 
 
@@ -51,16 +60,35 @@ class DocumentQA:
         self,
         question: str,
         context: ReadingContext,
+        *,
+        history: Sequence["ConversationTurn"] = (),
     ) -> GroundedAnswer:
         if not question.strip():
             raise ValueError("Question cannot be empty")
 
+        history_lines = []
+
+        for turn in history[-3:]:
+            history_lines.extend([
+                f"Previous user question: {turn.question[:500]}",
+                f"Previous assistant answer: {turn.answer[:500]}",
+            ])
+
+        conversation_text = (
+            "\n".join(history_lines)
+            if history_lines
+            else "No previous turns."
+        )
+
         user_prompt = (
+            "RECENT CONVERSATION (not source evidence):\n"
+            f"{conversation_text}\n\n"
             f"{context.to_prompt()}\n\n"
             "QUESTION:\n"
             f"{question.strip()}\n\n"
             "Return a grounded answer in the required JSON format."
         )
+
 
         result = self.model.generate(
             system=SYSTEM_PROMPT,
