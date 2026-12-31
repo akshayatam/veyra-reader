@@ -1,0 +1,23 @@
+{
+  "model": "embeddinggemma",
+  "document_version": "d30158a64d9beca0",
+  "cold": {
+    "initialization_ms": 1284.0517920049024,
+    "cache_hit": false,
+    "segments": 121
+  },
+  "warm": {
+    "initialization_ms": 2.2429170057876036,
+    "cache_hit": true,
+    "segments": 121
+  },
+  "initialization_speedup": 572.491888327364,
+  "ranking_preserved": true,
+  "top_5_indices": [
+    32,
+    7,
+    1,
+    103,
+    49
+  ]
+}
