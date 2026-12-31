@@ -1,12 +1,12 @@
 [project]
 name = "veyra-reader"
 version = "0.1.0"
-description = "Add your description here"
+description = "Local-first AI document reader with natural speech synthesis, voice interaction, and context-aware conversations."
 readme = "README.md"
 authors = [
     { name = "Akshay Atam", email = "akshay.atam@gmail.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "kokoro-mlx[audio]>=0.1.4",
     "numpy>=2.6.0",
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-veyra-reader = "veyra_reader:main"
+veyra-reader = "veyra_reader.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
