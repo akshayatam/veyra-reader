@@ -21,9 +21,7 @@ class DocumentConversation:
     current_index: int
     max_history: int = 3
     retriever: Retriever | None = None
-    history: list[ConversationTurn] = field(
-        default_factory=list
-    )
+    history: list[ConversationTurn] = field(default_factory=list)
 
     def ask(self, question: str) -> GroundedAnswer:
         question = question.strip()
@@ -50,11 +48,7 @@ class DocumentConversation:
         words = set(question.lower().split())
 
         if self.history and words & referential:
-            retrieval_query = (
-                self.history[-1].question
-                + " "
-                + question
-            )
+            retrieval_query = self.history[-1].question + " " + question
 
         context = retrieve_reading_context(
             self.document,
@@ -67,9 +61,7 @@ class DocumentConversation:
             question=question,
             context=context,
             history=(
-                tuple(self.history[-self.max_history:])
-                if self.max_history
-                else ()
+                tuple(self.history[-self.max_history :]) if self.max_history else ()
             ),
         )
 
@@ -81,7 +73,7 @@ class DocumentConversation:
         )
 
         if self.max_history:
-            self.history = self.history[-self.max_history:]
+            self.history = self.history[-self.max_history :]
         else:
             self.history.clear()
 

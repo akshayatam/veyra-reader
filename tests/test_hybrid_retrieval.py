@@ -17,10 +17,7 @@ class FakeRetriever:
         self.ranking = ranking
 
     def search(self, query: str, *, limit: int = 5):
-        return [
-            (segment(index), 1.0)
-            for index in self.ranking[:limit]
-        ]
+        return [(segment(index), 1.0) for index in self.ranking[:limit]]
 
 
 def test_shared_result_ranks_first():
@@ -50,9 +47,7 @@ def test_fusion_uses_rank_not_raw_score():
 
     results = hybrid.search("example", limit=2)
 
-    assert results[0][1] == pytest.approx(
-        results[1][1]
-    )
+    assert results[0][1] == pytest.approx(results[1][1])
 
 
 def test_limit_is_respected():

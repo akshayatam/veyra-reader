@@ -10,8 +10,7 @@ class Retriever(Protocol):
         query: str,
         *,
         limit: int = 5,
-    ) -> list[tuple[Segment, float]]:
-        ...
+    ) -> list[tuple[Segment, float]]: ...
 
 
 class HybridRetriever:
@@ -29,9 +28,7 @@ class HybridRetriever:
             raise ValueError("rrf_k must be positive")
 
         if rank_window < 1:
-            raise ValueError(
-                "rank_window must be positive"
-            )
+            raise ValueError("rank_window must be positive")
 
         self.lexical = lexical
         self.dense = dense
@@ -51,9 +48,7 @@ class HybridRetriever:
             raise ValueError("Limit must be positive")
 
         if limit > self.rank_window:
-            raise ValueError(
-                "Limit cannot exceed rank_window"
-            )
+            raise ValueError("Limit cannot exceed rank_window")
 
         lexical_results = self.lexical.search(
             query,
@@ -79,27 +74,18 @@ class HybridRetriever:
                 start=1,
             ):
                 if segment.index in seen_in_list:
-                    raise ValueError(
-                        "Duplicate segment in a ranking"
-                    )
+                    raise ValueError("Duplicate segment in a ranking")
 
                 seen_in_list.add(segment.index)
 
                 existing = segments.get(segment.index)
 
-                if (
-                    existing is not None
-                    and existing != segment
-                ):
-                    raise ValueError(
-                        "Conflicting segment identities"
-                    )
+                if existing is not None and existing != segment:
+                    raise ValueError("Conflicting segment identities")
 
                 segments[segment.index] = segment
 
-                scores[segment.index] += (
-                    1.0 / (self.rrf_k + rank)
-                )
+                scores[segment.index] += 1.0 / (self.rrf_k + rank)
 
         ranked_indices = sorted(
             scores,
@@ -109,7 +95,4 @@ class HybridRetriever:
             ),
         )
 
-        return [
-            (segments[index], scores[index])
-            for index in ranked_indices[:limit]
-        ]
+        return [(segments[index], scores[index]) for index in ranked_indices[:limit]]

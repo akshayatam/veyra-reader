@@ -61,8 +61,8 @@ class Retriever(Protocol):
         query: str,
         *,
         limit: int = 5,
-    ) -> list[tuple[Segment, float]]:
-        ...
+    ) -> list[tuple[Segment, float]]: ...
+
 
 class BM25Retriever:
     """Dependency-free BM25 retriever with optional section context."""
@@ -84,31 +84,18 @@ class BM25Retriever:
                 active_section = segment.text
                 searchable_texts.append(segment.text)
             elif include_section and active_section:
-                searchable_texts.append(
-                    f"{active_section} {segment.text}"
-                )
+                searchable_texts.append(f"{active_section} {segment.text}")
             else:
                 searchable_texts.append(segment.text)
 
-        self.tokens = [
-            tokenize(text)
-            for text in searchable_texts
-        ]
+        self.tokens = [tokenize(text) for text in searchable_texts]
 
-        self.term_frequencies = [
-            Counter(tokens)
-            for tokens in self.tokens
-        ]
+        self.term_frequencies = [Counter(tokens) for tokens in self.tokens]
 
-        self.lengths = [
-            len(tokens)
-            for tokens in self.tokens
-        ]
+        self.lengths = [len(tokens) for tokens in self.tokens]
 
         self.average_length = (
-            sum(self.lengths) / len(self.lengths)
-            if self.lengths
-            else 1.0
+            sum(self.lengths) / len(self.lengths) if self.lengths else 1.0
         )
 
         document_frequency = Counter()
@@ -119,10 +106,7 @@ class BM25Retriever:
         count = len(self.tokens)
 
         self.idf = {
-            term: math.log(
-                1 + (count - frequency + 0.5)
-                / (frequency + 0.5)
-            )
+            term: math.log(1 + (count - frequency + 0.5) / (frequency + 0.5))
             for term, frequency in document_frequency.items()
         }
 
@@ -141,19 +125,11 @@ class BM25Retriever:
         k1 = 1.5
         b = 0.75
 
-        for index, frequencies in enumerate(
-            self.term_frequencies
-        ):
+        for index, frequencies in enumerate(self.term_frequencies):
             score = 0.0
             length = self.lengths[index]
 
-            normalization = (
-                k1
-                * (
-                    1 - b
-                    + b * length / max(self.average_length, 1)
-                )
-            )
+            normalization = k1 * (1 - b + b * length / max(self.average_length, 1))
 
             for term in query_terms:
                 frequency = frequencies.get(term, 0)
@@ -169,9 +145,7 @@ class BM25Retriever:
                 )
 
             if score > 0:
-                scores.append(
-                    (self.document.segments[index], score)
-                )
+                scores.append((self.document.segments[index], score))
 
         scores.sort(
             key=lambda result: (
@@ -183,7 +157,6 @@ class BM25Retriever:
         return scores[:limit]
 
 
-
 def retrieve_reading_context(
     document: Document,
     current_index: int,
@@ -191,7 +164,7 @@ def retrieve_reading_context(
     *,
     max_segments: int = 8,
     max_chars: int = 6000,
-    retriever: Retriever | None = None
+    retriever: Retriever | None = None,
 ) -> ReadingContext:
     """Combine current position with relevant document segments."""
     if max_segments < 1 or max_chars < 1:

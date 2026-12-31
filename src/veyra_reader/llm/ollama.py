@@ -100,8 +100,8 @@ class OllamaModel:
         eval_count = self.last_metrics.get("eval_count", 0)
 
         if eval_duration > 0:
-            self.last_metrics["tokens_per_second"] = (
-                eval_count / (eval_duration / 1_000_000_000)
+            self.last_metrics["tokens_per_second"] = eval_count / (
+                eval_duration / 1_000_000_000
             )
 
         return parsed

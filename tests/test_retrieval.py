@@ -72,6 +72,7 @@ def test_invalid_budget_is_rejected(document):
             max_segments=0,
         )
 
+
 def test_section_aware_retrieval(tmp_path):
     path = tmp_path / "article.md"
 
@@ -101,10 +102,7 @@ def test_section_aware_retrieval(tmp_path):
     )
 
     # Both retrieve the relevant passage.
-    assert any(
-        segment.index == 1
-        for segment, _ in plain_results
-    )
+    assert any(segment.index == 1 for segment, _ in plain_results)
 
     # Section-aware indexing incorporates heading vocabulary.
     assert "audio" in section_aware.tokens[1]
@@ -114,17 +112,13 @@ def test_section_aware_retrieval(tmp_path):
     assert "audio" not in plain.tokens[1]
     assert "processing" not in plain.tokens[1]
 
-    assert any(
-        segment.index == 1
-        for segment, _ in section_results
-    )
+    assert any(segment.index == 1 for segment, _ in section_results)
+
 
 def test_injected_retriever_preserves_current_segment(document):
     class InjectedRetriever:
         def search(self, query, *, limit=5):
-            return [
-                (document.segments[0], 1.0)
-            ]
+            return [(document.segments[0], 1.0)]
 
     context = retrieve_reading_context(
         document,
@@ -133,10 +127,7 @@ def test_injected_retriever_preserves_current_segment(document):
         retriever=InjectedRetriever(),
     )
 
-    indices = {
-        segment.index
-        for segment in context.segments
-    }
+    indices = {segment.index for segment in context.segments}
 
     assert 2 in indices
     assert 0 in indices

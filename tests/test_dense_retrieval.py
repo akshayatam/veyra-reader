@@ -26,8 +26,7 @@ class FakeEmbedder:
 def document(tmp_path):
     path = tmp_path / "article.txt"
     path.write_text(
-        "Speech recognition processes audio.\n\n"
-        "Databases organize records."
+        "Speech recognition processes audio.\n\nDatabases organize records."
     )
     return load_document(path)
 
@@ -52,9 +51,7 @@ def test_dense_retrieval_respects_limit(document):
         FakeEmbedder(),
     )
 
-    assert len(
-        retriever.search("audio", limit=1)
-    ) == 1
+    assert len(retriever.search("audio", limit=1)) == 1
 
 
 def test_invalid_limit_is_rejected(document):

@@ -12,7 +12,6 @@ from numpy.typing import NDArray
 
 from veyra_reader.reader.document import Document
 
-
 CACHE_FORMAT_VERSION = 1
 
 

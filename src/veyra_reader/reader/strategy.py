@@ -10,7 +10,6 @@ from veyra_reader.reader.document import Document, Segment
 from veyra_reader.reader.embedding_cache import EmbeddingCache
 from veyra_reader.reader.retrieval import BM25Retriever
 
-
 logger = logging.getLogger(__name__)
 
 RetrievalMode = Literal["bm25", "dense", "auto"]
@@ -24,16 +23,10 @@ class Retriever(Protocol):
         query: str,
         *,
         limit: int = 5,
-    ) -> list[tuple[Segment, float]]:
-        ...
+    ) -> list[tuple[Segment, float]]: ...
 
 
-DEFAULT_CACHE_DIR = (
-    Path.home()
-    / ".cache"
-    / "veyra-reader"
-    / "embeddings"
-)
+DEFAULT_CACHE_DIR = Path.home() / ".cache" / "veyra-reader" / "embeddings"
 
 
 def create_retriever(
@@ -56,9 +49,7 @@ def create_retriever(
         initialization fails.
     """
     if mode not in ("bm25", "dense", "auto"):
-        raise ValueError(
-            f"Unsupported retrieval mode: {mode}"
-        )
+        raise ValueError(f"Unsupported retrieval mode: {mode}")
 
     if mode == "bm25":
         return BM25Retriever(document)
@@ -68,9 +59,7 @@ def create_retriever(
             model=embedding_model,
         )
 
-        cache = EmbeddingCache(
-            cache_dir or DEFAULT_CACHE_DIR
-        )
+        cache = EmbeddingCache(cache_dir or DEFAULT_CACHE_DIR)
 
         return DenseRetriever(
             document,
@@ -92,12 +81,10 @@ def create_retriever(
         )
     except (OSError, RuntimeError, ValueError) as exc:
         logger.warning(
-            "Dense retrieval initialization failed; "
-            "falling back to BM25: %s",
+            "Dense retrieval initialization failed; falling back to BM25: %s",
             exc,
         )
         return BM25Retriever(document)
-
 
 
 class FallbackRetriever:
@@ -124,8 +111,7 @@ class FallbackRetriever:
             )
         except (OSError, RuntimeError) as exc:
             logger.warning(
-                "Primary retrieval failed; "
-                "using BM25 fallback: %s",
+                "Primary retrieval failed; using BM25 fallback: %s",
                 exc,
             )
             return self.fallback.search(

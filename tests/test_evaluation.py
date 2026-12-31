@@ -16,15 +16,17 @@ def test_retrieval_evaluation(tmp_path):
     cases = tmp_path / "questions.json"
 
     cases.write_text(
-        json.dumps([
-            {
-                "id": "Q001",
-                "question": "What converts audio into text?",
-                "current_index": 3,
-                "answerable": True,
-                "evidence": ["S0001"],
-            }
-        ])
+        json.dumps(
+            [
+                {
+                    "id": "Q001",
+                    "question": "What converts audio into text?",
+                    "current_index": 3,
+                    "answerable": True,
+                    "evidence": ["S0001"],
+                }
+            ]
+        )
     )
 
     result = evaluate(document, cases)
@@ -40,15 +42,17 @@ def test_unanswerable_question_has_no_gold_evidence(tmp_path):
 
     cases = tmp_path / "questions.json"
     cases.write_text(
-        json.dumps([
-            {
-                "id": "Q002",
-                "question": "Who invented it?",
-                "current_index": 0,
-                "answerable": False,
-                "evidence": [],
-            }
-        ])
+        json.dumps(
+            [
+                {
+                    "id": "Q002",
+                    "question": "Who invented it?",
+                    "current_index": 0,
+                    "answerable": False,
+                    "evidence": [],
+                }
+            ]
+        )
     )
 
     result = evaluate(document, cases)

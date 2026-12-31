@@ -75,9 +75,8 @@ def test_invalid_retrieval_mode_rejected():
         "hybrid",
     ]
 
-    with patch.object(sys, "argv", argv):
-        with pytest.raises(SystemExit) as exc:
-            cli.main()
+    with patch.object(sys, "argv", argv), pytest.raises(SystemExit) as exc:
+        cli.main()
 
     assert exc.value.code == 2
 

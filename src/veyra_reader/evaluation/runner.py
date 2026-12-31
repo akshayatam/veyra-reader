@@ -1,6 +1,6 @@
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
@@ -22,9 +22,7 @@ def evaluate(
 ) -> dict:
     document = load_document(document_path)
 
-    questions = json.loads(
-        questions_path.read_text(encoding="utf-8")
-    )
+    questions = json.loads(questions_path.read_text(encoding="utf-8"))
 
     retriever = BM25Retriever(document)
 
@@ -42,20 +40,13 @@ def evaluate(
 
         ranked = retriever.search(question, limit=5)
 
-        retrieval_ms = (
-            perf_counter() - started
-        ) * 1000
+        pipeline_started = perf_counter()
 
-        retrieved = [
-            f"S{segment.index:04d}"
-            for segment, _score in ranked
-        ]
+        retrieval_ms = (perf_counter() - started) * 1000
 
-        recall = (
-            len(gold.intersection(retrieved)) / len(gold)
-            if gold
-            else None
-        )
+        retrieved = [f"S{segment.index:04d}" for segment, _score in ranked]
+
+        recall = len(gold.intersection(retrieved)) / len(gold) if gold else None
 
         record = {
             "id": case["id"],
@@ -75,10 +66,7 @@ def evaluate(
                 max_segments=8,
             )
 
-            context_ids = {
-                f"S{s.index:04d}"
-                for s in context.segments
-            }
+            context_ids = {f"S{s.index:04d}" for s in context.segments}
 
             started = perf_counter()
 
@@ -90,18 +78,12 @@ def evaluate(
                 record["citations"] = list(answer.citations)
                 record["supported"] = answer.supported
 
-                record["answerability_correct"] = (
-                    answer.supported == case["answerable"]
-                )
+                record["answerability_correct"] = answer.supported == case["answerable"]
 
-                record["citations_valid"] = (
-                    set(answer.citations) <= context_ids
-                )
+                record["citations_valid"] = set(answer.citations) <= context_ids
 
                 record["citation_gold_overlap"] = (
-                    bool(set(answer.citations) & gold)
-                    if gold
-                    else not answer.citations
+                    bool(set(answer.citations) & gold) if gold else not answer.citations
                 )
 
             except (RuntimeError, ValueError) as exc:
@@ -110,57 +92,34 @@ def evaluate(
                 record["citations_valid"] = False
                 record["citation_gold_overlap"] = False
 
-            record["qa_ms"] = (
-                perf_counter() - started
-            ) * 1000
-            record["estimated_total_ms"] = (
-                record["retrieval_ms"] + record["qa_ms"]
-            )
+            record["qa_ms"] = (perf_counter() - started) * 1000
+            record["end_to_end_ms"] = (perf_counter() - pipeline_started) * 1000
 
         records.append(record)
 
     scored_recall = [
-        record["recall_at_5"]
-        for record in records
-        if record["recall_at_5"] is not None
+        record["recall_at_5"] for record in records if record["recall_at_5"] is not None
     ]
 
     summary = {
         "cases": len(records),
-        "retrieval_recall_at_5": (
-            mean(scored_recall)
-            if scored_recall
-            else None
-        ),
-        "mean_retrieval_ms": mean(
-            r["retrieval_ms"] for r in records
-        ),
+        "retrieval_recall_at_5": (mean(scored_recall) if scored_recall else None),
+        "mean_retrieval_ms": mean(r["retrieval_ms"] for r in records),
     }
 
     if qa is not None:
         summary["answerability_accuracy"] = mean(
-            r["answerability_correct"]
-            for r in records
+            r["answerability_correct"] for r in records
         )
-        summary["citation_validity_rate"] = mean(
-            r["citations_valid"]
-            for r in records
-        )
+        summary["citation_validity_rate"] = mean(r["citations_valid"] for r in records)
         summary["citation_gold_overlap_rate"] = mean(
-            r["citation_gold_overlap"]
-            for r in records
+            r["citation_gold_overlap"] for r in records
         )
-        summary["mean_qa_ms"] = mean(
-            r["qa_ms"] for r in records
-        )
-        summary["errors"] = sum(
-            "error" in r for r in records
-        )
+        summary["mean_qa_ms"] = mean(r["qa_ms"] for r in records)
+        summary["errors"] = sum("error" in r for r in records)
 
     return {
-        "timestamp": datetime.now(
-            timezone.utc
-        ).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "document": str(document_path),
         "document_version": document.version,
         "model": model_name,
@@ -170,16 +129,12 @@ def evaluate(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Evaluate Veyra retrieval and Q&A."
-    )
+    parser = argparse.ArgumentParser(description="Evaluate Veyra retrieval and Q&A.")
 
     parser.add_argument(
         "--document",
         type=Path,
-        default=Path(
-            "benchmarks/fixtures/voice_systems.md"
-        ),
+        default=Path("benchmarks/fixtures/voice_systems.md"),
     )
     parser.add_argument(
         "--questions",
@@ -194,9 +149,7 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(
-            "reports/phase06/evaluation.json"
-        ),
+        default=Path("reports/phase06/evaluation.json"),
     )
 
     args = parser.parse_args()

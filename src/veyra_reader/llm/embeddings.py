@@ -8,10 +8,7 @@ from numpy.typing import NDArray
 
 
 class EmbeddingModel(Protocol):
-    def embed(
-        self, texts: list[str]
-    ) -> NDArray[np.float32]:
-        ...
+    def embed(self, texts: list[str]) -> NDArray[np.float32]: ...
 
 
 class OllamaEmbeddings:
@@ -27,9 +24,7 @@ class OllamaEmbeddings:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
-    def embed(
-        self, texts: list[str]
-    ) -> NDArray[np.float32]:
+    def embed(self, texts: list[str]) -> NDArray[np.float32]:
         if not texts:
             raise ValueError("Cannot embed an empty batch")
 
@@ -54,13 +49,9 @@ class OllamaEmbeddings:
                 result = json.load(response)
 
         except HTTPError as exc:
-            raise RuntimeError(
-                f"Ollama embedding HTTP error: {exc.code}"
-            ) from exc
+            raise RuntimeError(f"Ollama embedding HTTP error: {exc.code}") from exc
         except (URLError, TimeoutError) as exc:
-            raise RuntimeError(
-                "Ollama embedding request failed"
-            ) from exc
+            raise RuntimeError("Ollama embedding request failed") from exc
 
         try:
             vectors = np.asarray(
@@ -68,9 +59,7 @@ class OllamaEmbeddings:
                 dtype=np.float32,
             )
         except (KeyError, ValueError, TypeError) as exc:
-            raise RuntimeError(
-                "Invalid Ollama embedding response"
-            ) from exc
+            raise RuntimeError("Invalid Ollama embedding response") from exc
 
         if (
             vectors.ndim != 2
@@ -78,13 +67,9 @@ class OllamaEmbeddings:
             or vectors.shape[1] == 0
             or not np.isfinite(vectors).all()
         ):
-            raise RuntimeError(
-                "Embedding response has invalid dimensions or values"
-            )
+            raise RuntimeError("Embedding response has invalid dimensions or values")
 
-        norms = np.linalg.norm(
-            vectors, axis=1, keepdims=True
-        )
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
 
         if np.any(norms == 0):
             raise RuntimeError("Model returned a zero vector")

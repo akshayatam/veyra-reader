@@ -4,9 +4,7 @@ def score_question(
 ) -> dict[str, float]:
     """Calculate retrieval metrics for answerable questions."""
     if not gold:
-        raise ValueError(
-            "Retrieval metrics require gold evidence"
-        )
+        raise ValueError("Retrieval metrics require gold evidence")
 
     def recall_at(k: int) -> float:
         return len(gold & set(ranked[:k])) / len(gold)
@@ -24,7 +22,5 @@ def score_question(
         "recall_at_1": recall_at(1),
         "recall_at_3": recall_at(3),
         "recall_at_5": recall_at(5),
-        "reciprocal_rank": (
-            1.0 / first_rank if first_rank else 0.0
-        ),
+        "reciprocal_rank": (1.0 / first_rank if first_rank else 0.0),
     }

@@ -69,15 +69,15 @@ class DocumentQA:
         history_lines = []
 
         for turn in history[-3:]:
-            history_lines.extend([
-                f"Previous user question: {turn.question[:500]}",
-                f"Previous assistant answer: {turn.answer[:500]}",
-            ])
+            history_lines.extend(
+                [
+                    f"Previous user question: {turn.question[:500]}",
+                    f"Previous assistant answer: {turn.answer[:500]}",
+                ]
+            )
 
         conversation_text = (
-            "\n".join(history_lines)
-            if history_lines
-            else "No previous turns."
+            "\n".join(history_lines) if history_lines else "No previous turns."
         )
 
         user_prompt = (
@@ -88,7 +88,6 @@ class DocumentQA:
             f"{question.strip()}\n\n"
             "Return a grounded answer in the required JSON format."
         )
-
 
         result = self.model.generate(
             system=SYSTEM_PROMPT,

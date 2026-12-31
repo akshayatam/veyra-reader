@@ -14,8 +14,7 @@ from veyra_reader.reader.strategy import (
 def document(tmp_path):
     path = tmp_path / "article.md"
     path.write_text(
-        "## Speech Recognition\n\n"
-        "Speech recognition converts audio into text.",
+        "## Speech Recognition\n\nSpeech recognition converts audio into text.",
         encoding="utf-8",
     )
     return load_document(path)
@@ -53,15 +52,17 @@ def test_invalid_strategy_is_rejected(document):
 
 
 def test_dense_initialization_failure_propagates(document):
-    with patch(
-        "veyra_reader.reader.strategy.DenseRetriever",
-        side_effect=RuntimeError("Embedding service unavailable"),
+    with (
+        patch(
+            "veyra_reader.reader.strategy.DenseRetriever",
+            side_effect=RuntimeError("Embedding service unavailable"),
+        ),
+        pytest.raises(RuntimeError),
     ):
-        with pytest.raises(RuntimeError):
-            create_retriever(
-                document,
-                mode="dense",
-            )
+        create_retriever(
+            document,
+            mode="dense",
+        )
 
 
 def test_auto_initialization_failure_falls_back(document):
@@ -78,12 +79,8 @@ def test_auto_initialization_failure_falls_back(document):
 
 
 def test_auto_query_failure_falls_back():
-    primary = FakeRetriever(
-        error=RuntimeError("Ollama stopped responding")
-    )
-    fallback = FakeRetriever(
-        result=[("lexical-evidence", 1.0)]
-    )
+    primary = FakeRetriever(error=RuntimeError("Ollama stopped responding"))
+    fallback = FakeRetriever(result=[("lexical-evidence", 1.0)])
 
     retriever = FallbackRetriever(
         primary=primary,
@@ -98,12 +95,8 @@ def test_auto_query_failure_falls_back():
 
 
 def test_successful_dense_query_skips_fallback():
-    primary = FakeRetriever(
-        result=[("semantic-evidence", 1.0)]
-    )
-    fallback = FakeRetriever(
-        result=[("lexical-evidence", 1.0)]
-    )
+    primary = FakeRetriever(result=[("semantic-evidence", 1.0)])
+    fallback = FakeRetriever(result=[("lexical-evidence", 1.0)])
 
     retriever = FallbackRetriever(
         primary=primary,
@@ -117,9 +110,7 @@ def test_successful_dense_query_skips_fallback():
 
 
 def test_unexpected_programming_error_is_not_swallowed():
-    primary = FakeRetriever(
-        error=TypeError("Unexpected API misuse")
-    )
+    primary = FakeRetriever(error=TypeError("Unexpected API misuse"))
 
     retriever = FallbackRetriever(
         primary=primary,
