@@ -45,3 +45,55 @@ relevant evidence within the top five.
 
 **Next experiment:** Dense embeddings and hybrid
 retrieval, using the same evaluation fixture.
+
+### Dense Retrieval - EmbeddingGemma
+
+Hardware: Apple M1 Pro, 32 GB unified memory  
+Runtime: Ollama  
+Embedding model: embeddinggemma  
+Dataset: 121 segments, 32 questions
+
+| Metric | Result |
+|---|---:|
+| Recall@1 | 57.14% |
+| Recall@3 | 100.00% |
+| Recall@5 | 100.00% |
+| MRR | 0.7798 |
+| Exact Recall@5 | 100.00% |
+| Paraphrase Recall@5 | 100.00% |
+| Indexing time | 2,217.32 ms |
+| Mean query latency | 13.50 ms |
+
+Dense retrieval recovered all four paraphrase queries
+missed by BM25.
+
+Limitations:
+- Small synthetic benchmark
+- No concurrent STT/TTS workload
+- No persistent embedding cache
+- No evaluation on naturally written long documents
+- Index construction occurs on every benchmark execution
+
+Next: Hybrid BM25 + dense retrieval using RRF.
+
+
+### Hybrid Retrieval - Reciprocal Rank Fusion
+
+Dataset: 121 segments, 28 answerable questions.
+
+| Metric | Dense | Hybrid RRF |
+|---|---:|---:|
+| Recall@1 | 57.14% | 32.14% |
+| Recall@3 | 100% | 89.29% |
+| Recall@5 | 100% | 89.29% |
+| MRR | 0.7798 | 0.6105 |
+| Exact Recall@5 | 100% | 100% |
+| Paraphrase Recall@5 | 100% | 62.50% |
+
+Hybrid retrieval underperformed dense retrieval,
+primarily because lexical rankings promoted section
+headings and generic sentences over factual evidence.
+
+Decision: Preserve hybrid RRF as an experimental
+baseline. Use dense retrieval as the provisional
+preferred retrieval strategy, pending broader evaluation.
