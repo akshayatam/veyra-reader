@@ -68,6 +68,50 @@ def show_context(args: argparse.Namespace) -> None:
     print(context.to_prompt())
 
 
+def ask_document(args: argparse.Namespace) -> None:
+    from veyra_reader.llm.ollama import OllamaModel
+    from veyra_reader.llm.qa import DocumentQA
+    from veyra_reader.reader.context import (
+        build_reading_context,
+    )
+    from veyra_reader.reader.state import ReadingStateStore
+
+    document = load_document(args.document)
+
+    state_path = Path.home() / ".local/share/veyra-reader/reading_state.json"
+
+    store = ReadingStateStore(state_path)
+
+    index = args.at - 1 if args.at is not None else store.load(document)
+
+    if index == len(document.segments):
+        print("Document completed. Pass --at to select a segment.")
+        return
+
+    context = build_reading_context(
+        document,
+        index,
+        before=args.before,
+        after=args.after,
+    )
+
+    qa = DocumentQA(OllamaModel(model=args.model))
+
+    response = qa.ask(
+        question=args.question,
+        context=context,
+    )
+
+    print(f"\nQuestion: {args.question}")
+    print(f"\nVeyra: {response.answer}")
+
+    if response.citations:
+        print("\nSources: " + ", ".join(response.citations))
+
+    if not response.supported:
+        print("\n[Insufficient document evidence]")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="veyra-reader",
@@ -130,13 +174,44 @@ def main() -> None:
         default=2,
     )
 
+    ask_parser = subparsers.add_parser(
+        "ask",
+        help="Ask a local LLM about the current document",
+    )
+
+    ask_parser.add_argument("document")
+    ask_parser.add_argument("question")
+
+    ask_parser.add_argument(
+        "--model",
+        default="qwen3:4b",
+    )
+
+    ask_parser.add_argument(
+        "--at",
+        type=int,
+        default=None,
+    )
+
+    ask_parser.add_argument(
+        "--before",
+        type=int,
+        default=3,
+    )
+
+    ask_parser.add_argument(
+        "--after",
+        type=int,
+        default=3,
+    )
+
     # Preserve the old CLI syntax:
     # veyra-reader samples/example.md
     argv = sys.argv[1:]
 
     if (
         argv
-        and argv[0] not in {"inspect", "read", "context", "-h", "--help"}
+        and argv[0] not in {"inspect", "read", "context", "ask", "-h", "--help"}
         and not argv[0].startswith("-")
     ):
         argv = ["inspect", *argv]
@@ -157,6 +232,18 @@ def main() -> None:
             parser.error("--before and --after must be non-negative")
 
         show_context(args)
+
+    elif args.command == "ask":
+        if args.before < 0 or args.after < 0:
+            parser.error("--before and --after must be non-negative")
+
+        if args.at is not None and args.at < 1:
+            parser.error("--at must be at least 1")
+
+        try:
+            ask_document(args)
+        except (RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
 
 
 if __name__ == "__main__":
