@@ -34,3 +34,9 @@ temp/
 
 # Local application state
 reading_state.json
+
+# Local document embedding caches
+.veyra-cache/
+embedding_cache/
+*.npz
+*.npy
