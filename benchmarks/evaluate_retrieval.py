@@ -48,10 +48,16 @@ def score_question(
     }
 
 
-def evaluate() -> dict:
+def evaluate(
+    *,
+    include_section: bool = False,
+) -> dict:
     document = load_document(DOCUMENT)
     cases = json.loads(QUESTIONS.read_text("utf-8"))
-    retriever = BM25Retriever(document)
+    retriever = BM25Retriever(
+        document,
+        include_section=include_section,
+    )
 
     valid_ids = {
         f"S{segment.index:04d}"
@@ -135,6 +141,11 @@ def evaluate() -> dict:
         )
 
     return {
+        "strategy": (
+            "section_bm25"
+            if include_section
+            else "plain_bm25"
+        ),
         "document_version": document.version,
         "summary": summary,
         "records": records,
@@ -142,33 +153,29 @@ def evaluate() -> dict:
 
 
 def main() -> None:
-    result = evaluate()
-
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(
-        json.dumps(result, indent=2),
-        encoding="utf-8",
-    )
-
-    print(json.dumps(result["summary"], indent=2))
-
-    failures = [
-        record
-        for record in result["records"]
-        if record["scores"]
-        and record["scores"]["recall_at_5"] < 1.0
-    ]
-
-    print(f"\nRecall@5 failures: {len(failures)}")
-
-    for record in failures:
-        print(
-            f"{record['id']}: {record['question']}"
+    for include_section, name in (
+        (False, "plain_bm25"),
+        (True, "section_bm25"),
+    ):
+        result = evaluate(
+            include_section=include_section,
         )
-        print(f"  Expected: {record['gold']}")
-        print(f"  Retrieved: {record['top_5']}")
 
-    print(f"\nSaved to: {OUTPUT}")
+        output = OUTPUT.parent / f"{name}.json"
+
+        output.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        output.write_text(
+            json.dumps(result, indent=2),
+            encoding="utf-8",
+        )
+
+        print(f"\n{name}")
+        print(json.dumps(result["summary"], indent=2))
+        print(f"Saved to: {output}")
 
 
 if __name__ == "__main__":

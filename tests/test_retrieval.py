@@ -71,3 +71,50 @@ def test_invalid_budget_is_rejected(document):
             question="speech",
             max_segments=0,
         )
+
+def test_section_aware_retrieval(tmp_path):
+    path = tmp_path / "article.md"
+
+    path.write_text(
+        "## Audio Processing\n\n"
+        "The system transforms incoming signals.\n\n"
+        "## Database Management\n\n"
+        "The system stores information."
+    )
+
+    document = load_document(path)
+
+    plain = BM25Retriever(document)
+    section_aware = BM25Retriever(
+        document,
+        include_section=True,
+    )
+
+    plain_results = plain.search(
+        "audio processing signals",
+        limit=4,
+    )
+
+    section_results = section_aware.search(
+        "audio processing signals",
+        limit=4,
+    )
+
+    # Both retrieve the relevant passage.
+    assert any(
+        segment.index == 1
+        for segment, _ in plain_results
+    )
+
+    # Section-aware indexing incorporates heading vocabulary.
+    assert "audio" in section_aware.tokens[1]
+    assert "processing" in section_aware.tokens[1]
+
+    # Plain BM25 does not include inherited heading terms.
+    assert "audio" not in plain.tokens[1]
+    assert "processing" not in plain.tokens[1]
+
+    assert any(
+        segment.index == 1
+        for segment, _ in section_results
+    )
