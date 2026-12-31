@@ -40,3 +40,7 @@ reading_state.json
 embedding_cache/
 *.npz
 *.npy
+
+# Intermediate Phase 06 benchmark outputs
+reports/phase06/long_document/bm25_results.json
+reports/phase06/repeated/

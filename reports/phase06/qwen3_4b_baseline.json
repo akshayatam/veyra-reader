@@ -1,0 +1,188 @@
+{
+  "timestamp": "2026-12-31T04:37:45.736312+00:00",
+  "document": "benchmarks/fixtures/voice_systems.md",
+  "document_version": "ca3d05660dc3b9bb",
+  "model": "qwen3:4b",
+  "summary": {
+    "cases": 7,
+    "retrieval_recall_at_5": 1.0,
+    "mean_retrieval_ms": 0.10698799867116447,
+    "answerability_accuracy": 1,
+    "citation_validity_rate": 1,
+    "citation_gold_overlap_rate": 1,
+    "mean_qa_ms": 1103.79611314212,
+    "errors": 0
+  },
+  "records": [
+    {
+      "id": "Q001",
+      "question": "What does speech recognition convert into text?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0001"
+      ],
+      "retrieved": [
+        "S0001",
+        "S0007",
+        "S0000",
+        "S0002",
+        "S0006"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.015541998436674476,
+      "answer": "audio",
+      "citations": [
+        "S0001"
+      ],
+      "supported": true,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1296.529625004041
+    },
+    {
+      "id": "Q002",
+      "question": "How does speech recognition help software?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0002"
+      ],
+      "retrieved": [
+        "S0002",
+        "S0000",
+        "S0008",
+        "S0001",
+        "S0006"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.08887500007404014,
+      "answer": "Speech recognition helps software interpret spoken commands.",
+      "citations": [
+        "S0002"
+      ],
+      "supported": true,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1068.7217919985414
+    },
+    {
+      "id": "Q003",
+      "question": "What does voice activity detection identify?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0004"
+      ],
+      "retrieved": [
+        "S0003",
+        "S0004",
+        "S0008"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.0797079992480576,
+      "answer": "when someone is speaking",
+      "citations": [
+        "S0004"
+      ],
+      "supported": true,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1037.794333002239
+    },
+    {
+      "id": "Q004",
+      "question": "How is speech separated from silence?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0005"
+      ],
+      "retrieved": [
+        "S0005",
+        "S0000",
+        "S0006",
+        "S0001",
+        "S0002"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.08187499770428985,
+      "answer": "It separates speech from silence.",
+      "citations": [
+        "S0005"
+      ],
+      "supported": true,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1192.752582996036
+    },
+    {
+      "id": "Q005",
+      "question": "What does text-to-speech convert?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0007"
+      ],
+      "retrieved": [
+        "S0007",
+        "S0001",
+        "S0000",
+        "S0006",
+        "S0005"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.054292002459988,
+      "answer": "written text",
+      "citations": [
+        "S0007"
+      ],
+      "supported": true,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 857.8663339940249
+    },
+    {
+      "id": "Q006",
+      "question": "Who invented voice activity detection?",
+      "answerable": false,
+      "gold_evidence": [],
+      "retrieved": [
+        "S0003",
+        "S0004",
+        "S0008"
+      ],
+      "recall_at_5": null,
+      "retrieval_ms": 0.07541599916294217,
+      "answer": "The document excerpt does not mention who invented voice activity detection.",
+      "citations": [],
+      "supported": false,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1055.547750002006
+    },
+    {
+      "id": "Q007",
+      "question": "What year was speech recognition invented?",
+      "answerable": false,
+      "gold_evidence": [],
+      "retrieved": [
+        "S0000",
+        "S0001",
+        "S0002",
+        "S0006",
+        "S0005"
+      ],
+      "recall_at_5": null,
+      "retrieval_ms": 0.35320799361215904,
+      "answer": "The document does not mention the year when speech recognition was invented.",
+      "citations": [],
+      "supported": false,
+      "answerability_correct": true,
+      "citations_valid": true,
+      "citation_gold_overlap": true,
+      "qa_ms": 1217.360374997952
+    }
+  ]
+}

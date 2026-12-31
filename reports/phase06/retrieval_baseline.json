@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-31T04:37:28.397639+00:00",
+  "document": "benchmarks/fixtures/voice_systems.md",
+  "document_version": "ca3d05660dc3b9bb",
+  "model": null,
+  "summary": {
+    "cases": 7,
+    "retrieval_recall_at_5": 1.0,
+    "mean_retrieval_ms": 0.009172857971861959
+  },
+  "records": [
+    {
+      "id": "Q001",
+      "question": "What does speech recognition convert into text?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0001"
+      ],
+      "retrieved": [
+        "S0001",
+        "S0007",
+        "S0000",
+        "S0002",
+        "S0006"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.01779200101736933
+    },
+    {
+      "id": "Q002",
+      "question": "How does speech recognition help software?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0002"
+      ],
+      "retrieved": [
+        "S0002",
+        "S0000",
+        "S0008",
+        "S0001",
+        "S0006"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.010124997061211616
+    },
+    {
+      "id": "Q003",
+      "question": "What does voice activity detection identify?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0004"
+      ],
+      "retrieved": [
+        "S0003",
+        "S0004",
+        "S0008"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.007709000783506781
+    },
+    {
+      "id": "Q004",
+      "question": "How is speech separated from silence?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0005"
+      ],
+      "retrieved": [
+        "S0005",
+        "S0000",
+        "S0006",
+        "S0001",
+        "S0002"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.007458002073690295
+    },
+    {
+      "id": "Q005",
+      "question": "What does text-to-speech convert?",
+      "answerable": true,
+      "gold_evidence": [
+        "S0007"
+      ],
+      "retrieved": [
+        "S0007",
+        "S0001",
+        "S0000",
+        "S0006",
+        "S0005"
+      ],
+      "recall_at_5": 1.0,
+      "retrieval_ms": 0.007041999197099358
+    },
+    {
+      "id": "Q006",
+      "question": "Who invented voice activity detection?",
+      "answerable": false,
+      "gold_evidence": [],
+      "retrieved": [
+        "S0003",
+        "S0004",
+        "S0008"
+      ],
+      "recall_at_5": null,
+      "retrieval_ms": 0.006624999514315277
+    },
+    {
+      "id": "Q007",
+      "question": "What year was speech recognition invented?",
+      "answerable": false,
+      "gold_evidence": [],
+      "retrieved": [
+        "S0000",
+        "S0001",
+        "S0002",
+        "S0006",
+        "S0005"
+      ],
+      "recall_at_5": null,
+      "retrieval_ms": 0.0074590061558410525
+    }
+  ]
+}
