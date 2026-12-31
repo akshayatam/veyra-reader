@@ -1,9 +1,9 @@
 ### Qwen3 4B Repeated Latency Benchmark
 
-**Hardware:** Apple M1 Pro, 32 GB unified memory  
-**Runtime:** Ollama, local inference  
-**Model:** qwen3:4b  
-**Evaluation:** 7 questions × 3 repetitions  
+**Hardware:** Apple M1 Pro, 32 GB unified memory
+**Runtime:** Ollama, local inference
+**Model:** qwen3:4
+**Evaluation:** 7 questions × 3 repetitions
 **Total requests:** 21
 
 | Metric | Value |
@@ -48,9 +48,9 @@ retrieval, using the same evaluation fixture.
 
 ### Dense Retrieval - EmbeddingGemma
 
-Hardware: Apple M1 Pro, 32 GB unified memory  
-Runtime: Ollama  
-Embedding model: embeddinggemma  
+Hardware: Apple M1 Pro, 32 GB unified memory
+Runtime: Ollama
+Embedding model: embeddinggemma
 Dataset: 121 segments, 32 questions
 
 | Metric | Result |
