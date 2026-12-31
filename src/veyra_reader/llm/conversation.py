@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from veyra_reader.llm.qa import DocumentQA, GroundedAnswer
 from veyra_reader.reader.document import Document
 from veyra_reader.reader.retrieval import (
+    Retriever,
     retrieve_reading_context,
 )
 
@@ -19,6 +20,7 @@ class DocumentConversation:
     qa: DocumentQA
     current_index: int
     max_history: int = 3
+    retriever: Retriever | None = None
     history: list[ConversationTurn] = field(
         default_factory=list
     )
@@ -36,16 +38,18 @@ class DocumentConversation:
         retrieval_query = question
 
         referential = {
-            "it", "that", "this", "they",
-            "them", "those", "these",
+            "it",
+            "that",
+            "this",
+            "they",
+            "them",
+            "those",
+            "these",
         }
 
         words = set(question.lower().split())
 
-        if (
-            self.history
-            and words & referential
-        ):
+        if self.history and words & referential:
             retrieval_query = (
                 self.history[-1].question
                 + " "
@@ -56,13 +60,17 @@ class DocumentConversation:
             self.document,
             self.current_index,
             retrieval_query,
+            retriever=self.retriever,
         )
 
         response = self.qa.ask(
             question=question,
             context=context,
-            history=tuple(self.history[-self.max_history:])
-            if self.max_history else (),
+            history=(
+                tuple(self.history[-self.max_history:])
+                if self.max_history
+                else ()
+            ),
         )
 
         self.history.append(

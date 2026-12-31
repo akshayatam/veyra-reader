@@ -118,3 +118,25 @@ def test_section_aware_retrieval(tmp_path):
         segment.index == 1
         for segment, _ in section_results
     )
+
+def test_injected_retriever_preserves_current_segment(document):
+    class InjectedRetriever:
+        def search(self, query, *, limit=5):
+            return [
+                (document.segments[0], 1.0)
+            ]
+
+    context = retrieve_reading_context(
+        document,
+        current_index=2,
+        question="What does this document discuss?",
+        retriever=InjectedRetriever(),
+    )
+
+    indices = {
+        segment.index
+        for segment in context.segments
+    }
+
+    assert 2 in indices
+    assert 0 in indices

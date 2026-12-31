@@ -52,6 +52,18 @@ def tokenize(text: str) -> list[str]:
     return [word for word in words if word not in STOPWORDS]
 
 
+from typing import Protocol
+
+
+class Retriever(Protocol):
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int = 5,
+    ) -> list[tuple[Segment, float]]:
+        ...
+
 class BM25Retriever:
     """Dependency-free BM25 retriever with optional section context."""
 
@@ -179,6 +191,7 @@ def retrieve_reading_context(
     *,
     max_segments: int = 8,
     max_chars: int = 6000,
+    retriever: Retriever | None = None
 ) -> ReadingContext:
     """Combine current position with relevant document segments."""
     if max_segments < 1 or max_chars < 1:
@@ -199,7 +212,8 @@ def retrieve_reading_context(
     selected = {current.index: current}
     used_chars = len(current.text)
 
-    retriever = BM25Retriever(document)
+    if retriever is None:
+        retriever = BM25Retriever(document)
 
     for segment, _score in retriever.search(
         question,
