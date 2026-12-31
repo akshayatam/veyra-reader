@@ -1,9 +1,7 @@
-
 import time
 
 import sounddevice as sd
 from kokoro_mlx import KokoroTTS
-
 
 SENTENCES = [
     "Speech recognition converts spoken language into text.",
@@ -44,9 +42,7 @@ def main():
                 sd.wait()
             except KeyboardInterrupt:
                 sd.stop()
-                print(
-                    f"\nInterrupted during sentence {index}."
-                )
+                print(f"\nInterrupted during sentence {index}.")
                 return
 
         print("\nDocument reading completed.")

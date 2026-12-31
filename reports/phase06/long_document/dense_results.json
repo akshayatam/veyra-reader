@@ -1,0 +1,696 @@
+{
+  "strategy": "dense_embeddinggemma_section",
+  "embedding_model": "embeddinggemma",
+  "document_version": "d30158a64d9beca0",
+  "summary": {
+    "document_segments": 121,
+    "total_questions": 32,
+    "answerable_questions": 28,
+    "indexing_ms": 2217.316333997587,
+    "mean_query_ms": 13.497252562729045,
+    "recall_at_1": 0.5714285714285714,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.7797619047619048,
+    "exact_recall_at_5": 1.0,
+    "paraphrase_recall_at_5": 1.0
+  },
+  "records": [
+    {
+      "id": "E001",
+      "category": "exact",
+      "question": "What does voice activity detection identify?",
+      "gold": [
+        "S0002"
+      ],
+      "top_5": [
+        "S0002",
+        "S0001",
+        "S0007",
+        "S0005",
+        "S0032"
+      ],
+      "query_ms": 12.047042000631336,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E002",
+      "category": "exact",
+      "question": "What does speech recognition convert?",
+      "gold": [
+        "S0008"
+      ],
+      "top_5": [
+        "S0008",
+        "S0007",
+        "S0049",
+        "S0013",
+        "S0001"
+      ],
+      "query_ms": 10.691167000913993,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E003",
+      "category": "exact",
+      "question": "What does speech synthesis produce?",
+      "gold": [
+        "S0014"
+      ],
+      "top_5": [
+        "S0013",
+        "S0014",
+        "S0049",
+        "S0007",
+        "S0016"
+      ],
+      "query_ms": 11.694374996295664,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E004",
+      "category": "exact",
+      "question": "What does speaker diarization identify?",
+      "gold": [
+        "S0020"
+      ],
+      "top_5": [
+        "S0020",
+        "S0019",
+        "S0002",
+        "S0007",
+        "S0001"
+      ],
+      "query_ms": 15.612957999110222,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E005",
+      "category": "exact",
+      "question": "What does noise suppression reduce?",
+      "gold": [
+        "S0026"
+      ],
+      "top_5": [
+        "S0026",
+        "S0025",
+        "S0028",
+        "S0029",
+        "S0027"
+      ],
+      "query_ms": 12.140166996687185,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E006",
+      "category": "exact",
+      "question": "What does endpoint detection estimate?",
+      "gold": [
+        "S0032"
+      ],
+      "top_5": [
+        "S0031",
+        "S0032",
+        "S0034",
+        "S0035",
+        "S0036"
+      ],
+      "query_ms": 12.073707999661565,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E007",
+      "category": "exact",
+      "question": "What does audio resampling change?",
+      "gold": [
+        "S0038"
+      ],
+      "top_5": [
+        "S0038",
+        "S0037",
+        "S0040",
+        "S0042",
+        "S0039"
+      ],
+      "query_ms": 12.047832999087404,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E008",
+      "category": "exact",
+      "question": "What does voice cloning model?",
+      "gold": [
+        "S0044"
+      ],
+      "top_5": [
+        "S0043",
+        "S0044",
+        "S0046",
+        "S0013",
+        "S0045"
+      ],
+      "query_ms": 11.730833000910934,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E009",
+      "category": "exact",
+      "question": "What does speech enhancement improve?",
+      "gold": [
+        "S0050"
+      ],
+      "top_5": [
+        "S0049",
+        "S0050",
+        "S0007",
+        "S0052",
+        "S0013"
+      ],
+      "query_ms": 14.388332994712982,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E010",
+      "category": "exact",
+      "question": "How does streaming recognition process audio?",
+      "gold": [
+        "S0056"
+      ],
+      "top_5": [
+        "S0056",
+        "S0055",
+        "S0007",
+        "S0001",
+        "S0037"
+      ],
+      "query_ms": 13.960666001366917,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E011",
+      "category": "exact",
+      "question": "What does document chunking divide?",
+      "gold": [
+        "S0062"
+      ],
+      "top_5": [
+        "S0061",
+        "S0062",
+        "S0064",
+        "S0066",
+        "S0063"
+      ],
+      "query_ms": 13.298999998369254,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E012",
+      "category": "exact",
+      "question": "How does BM25 rank documents?",
+      "gold": [
+        "S0068"
+      ],
+      "top_5": [
+        "S0068",
+        "S0067",
+        "S0071",
+        "S0070",
+        "S0061"
+      ],
+      "query_ms": 12.245208003150765,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E013",
+      "category": "exact",
+      "question": "How do vector embeddings represent text?",
+      "gold": [
+        "S0074"
+      ],
+      "top_5": [
+        "S0074",
+        "S0073",
+        "S0076",
+        "S0078",
+        "S0075"
+      ],
+      "query_ms": 11.794583006121684,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E014",
+      "category": "exact",
+      "question": "What does hybrid retrieval combine?",
+      "gold": [
+        "S0080"
+      ],
+      "top_5": [
+        "S0079",
+        "S0080",
+        "S0082",
+        "S0084",
+        "S0081"
+      ],
+      "query_ms": 11.807583003246691,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E015",
+      "category": "exact",
+      "question": "What do context windows limit?",
+      "gold": [
+        "S0086"
+      ],
+      "top_5": [
+        "S0086",
+        "S0085",
+        "S0088",
+        "S0090",
+        "S0089"
+      ],
+      "query_ms": 12.554291999549605,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E016",
+      "category": "exact",
+      "question": "What does grounded generation use as its basis?",
+      "gold": [
+        "S0092"
+      ],
+      "top_5": [
+        "S0092",
+        "S0091",
+        "S0094",
+        "S0093",
+        "S0095"
+      ],
+      "query_ms": 13.330958005099092,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E017",
+      "category": "exact",
+      "question": "What does citation validation check?",
+      "gold": [
+        "S0098"
+      ],
+      "top_5": [
+        "S0097",
+        "S0098",
+        "S0100",
+        "S0101",
+        "S0102"
+      ],
+      "query_ms": 11.634125003183726,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E018",
+      "category": "exact",
+      "question": "What does conversation memory preserve?",
+      "gold": [
+        "S0104"
+      ],
+      "top_5": [
+        "S0103",
+        "S0104",
+        "S0106",
+        "S0107",
+        "S0105"
+      ],
+      "query_ms": 11.96400000480935,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "E019",
+      "category": "exact",
+      "question": "What does playback interruption stop?",
+      "gold": [
+        "S0110"
+      ],
+      "top_5": [
+        "S0110",
+        "S0109",
+        "S0114",
+        "S0112",
+        "S0111"
+      ],
+      "query_ms": 12.372459001198877,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "E020",
+      "category": "exact",
+      "question": "What does reading state record?",
+      "gold": [
+        "S0116"
+      ],
+      "top_5": [
+        "S0115",
+        "S0119",
+        "S0116",
+        "S0118",
+        "S0120"
+      ],
+      "query_ms": 12.332624995906372,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333
+      }
+    },
+    {
+      "id": "P001",
+      "category": "paraphrase",
+      "question": "How can a system locate periods of talking?",
+      "gold": [
+        "S0002"
+      ],
+      "top_5": [
+        "S0001",
+        "S0002",
+        "S0020",
+        "S0007",
+        "S0005"
+      ],
+      "query_ms": 15.089667002030183,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "P002",
+      "category": "paraphrase",
+      "question": "How can someone's words become written content?",
+      "gold": [
+        "S0008"
+      ],
+      "top_5": [
+        "S0014",
+        "S0008",
+        "S0073",
+        "S0049",
+        "S0007"
+      ],
+      "query_ms": 13.425249999272637,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "P003",
+      "category": "paraphrase",
+      "question": "How can software distinguish different talkers?",
+      "gold": [
+        "S0020"
+      ],
+      "top_5": [
+        "S0020",
+        "S0001",
+        "S0007",
+        "S0002",
+        "S0049"
+      ],
+      "query_ms": 14.052541999262758,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "P004",
+      "category": "paraphrase",
+      "question": "What helps remove environmental sound?",
+      "gold": [
+        "S0026"
+      ],
+      "top_5": [
+        "S0026",
+        "S0025",
+        "S0019",
+        "S0049",
+        "S0001"
+      ],
+      "query_ms": 14.566416000889149,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "P005",
+      "category": "paraphrase",
+      "question": "How can an application know I finished talking?",
+      "gold": [
+        "S0032"
+      ],
+      "top_5": [
+        "S0032",
+        "S0007",
+        "S0001",
+        "S0103",
+        "S0049"
+      ],
+      "query_ms": 16.12145800027065,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "P006",
+      "category": "paraphrase",
+      "question": "Why split a large article into smaller pieces?",
+      "gold": [
+        "S0062"
+      ],
+      "top_5": [
+        "S0061",
+        "S0062",
+        "S0066",
+        "S0079",
+        "S0084"
+      ],
+      "query_ms": 16.114500002004206,
+      "scores": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "id": "P007",
+      "category": "paraphrase",
+      "question": "How can text be encoded numerically?",
+      "gold": [
+        "S0074"
+      ],
+      "top_5": [
+        "S0074",
+        "S0073",
+        "S0031",
+        "S0001",
+        "S0007"
+      ],
+      "query_ms": 14.299084003141616,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "P008",
+      "category": "paraphrase",
+      "question": "How are earlier dialogue exchanges retained?",
+      "gold": [
+        "S0104"
+      ],
+      "top_5": [
+        "S0104",
+        "S0103",
+        "S0108",
+        "S0107",
+        "S0020"
+      ],
+      "query_ms": 14.494999995804392,
+      "scores": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "id": "U001",
+      "category": "unanswerable",
+      "question": "Who invented the first microphone?",
+      "gold": [],
+      "top_5": [
+        "S0013",
+        "S0007",
+        "S0043",
+        "S0049",
+        "S0019"
+      ],
+      "query_ms": 16.428750001068693,
+      "scores": {}
+    },
+    {
+      "id": "U002",
+      "category": "unanswerable",
+      "question": "What year was the first speech recognizer patented?",
+      "gold": [],
+      "top_5": [
+        "S0007",
+        "S0001",
+        "S0049",
+        "S0013",
+        "S0008"
+      ],
+      "query_ms": 17.013791999488603,
+      "scores": {}
+    },
+    {
+      "id": "U003",
+      "category": "unanswerable",
+      "question": "Which company invented vector embeddings?",
+      "gold": [],
+      "top_5": [
+        "S0073",
+        "S0074",
+        "S0078",
+        "S0075",
+        "S0076"
+      ],
+      "query_ms": 14.705665998917539,
+      "scores": {}
+    },
+    {
+      "id": "U004",
+      "category": "unanswerable",
+      "question": "How much electricity does the application consume?",
+      "gold": [],
+      "top_5": [
+        "S0093",
+        "S0075",
+        "S0033",
+        "S0057",
+        "S0031"
+      ],
+      "query_ms": 15.878041995165404,
+      "scores": {}
+    }
+  ]
+}

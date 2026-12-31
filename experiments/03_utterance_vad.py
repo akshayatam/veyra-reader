@@ -1,17 +1,15 @@
-
-from collections import deque
-from pathlib import Path
-from queue import Empty, Queue
 import subprocess
 import tempfile
 import time
 import wave
+from collections import deque
+from pathlib import Path
+from queue import Empty, Queue
 
 import numpy as np
 import sounddevice as sd
 import torch
 from silero_vad import load_silero_vad
-
 
 SAMPLE_RATE = 16000
 CHUNK_SIZE = 512
@@ -43,10 +41,14 @@ def transcribe(audio: np.ndarray) -> str:
         result = subprocess.run(
             [
                 str(BINARY),
-                "-m", str(MODEL),
-                "-f", str(path),
-                "-l", "en",
-                "-t", "8",
+                "-m",
+                str(MODEL),
+                "-f",
+                str(path),
+                "-l",
+                "en",
+                "-t",
+                "8",
                 "-np",
                 "-nt",
             ],
@@ -60,9 +62,7 @@ def transcribe(audio: np.ndarray) -> str:
 
 def main():
     if not BINARY.is_file() or not MODEL.is_file():
-        raise FileNotFoundError(
-            "Check Whisper binary and model paths."
-        )
+        raise FileNotFoundError("Check Whisper binary and model paths.")
 
     torch.set_num_threads(1)
     vad = load_silero_vad()
@@ -123,15 +123,9 @@ def main():
                 else:
                     silence_samples += CHUNK_SIZE
 
-                duration = (
-                    sum(len(part) for part in recording)
-                    / SAMPLE_RATE
-                )
+                duration = sum(len(part) for part in recording) / SAMPLE_RATE
 
-                finished = (
-                    silence_samples / SAMPLE_RATE
-                    >= END_SILENCE_SECONDS
-                )
+                finished = silence_samples / SAMPLE_RATE >= END_SILENCE_SECONDS
 
                 if duration >= MAX_UTTERANCE_SECONDS:
                     finished = True
@@ -140,10 +134,7 @@ def main():
                     continue
 
                 audio = np.concatenate(recording)
-                valid = (
-                    speech_samples / SAMPLE_RATE
-                    >= MIN_SPEECH_SECONDS
-                )
+                valid = speech_samples / SAMPLE_RATE >= MIN_SPEECH_SECONDS
 
                 recording = []
                 preroll.clear()

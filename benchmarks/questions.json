@@ -1,0 +1,51 @@
+[
+  {
+    "id": "Q001",
+    "question": "What does speech recognition convert into text?",
+    "current_index": 8,
+    "answerable": true,
+    "evidence": ["S0001"]
+  },
+  {
+    "id": "Q002",
+    "question": "How does speech recognition help software?",
+    "current_index": 8,
+    "answerable": true,
+    "evidence": ["S0002"]
+  },
+  {
+    "id": "Q003",
+    "question": "What does voice activity detection identify?",
+    "current_index": 8,
+    "answerable": true,
+    "evidence": ["S0004"]
+  },
+  {
+    "id": "Q004",
+    "question": "How is speech separated from silence?",
+    "current_index": 8,
+    "answerable": true,
+    "evidence": ["S0005"]
+  },
+  {
+    "id": "Q005",
+    "question": "What does text-to-speech convert?",
+    "current_index": 8,
+    "answerable": true,
+    "evidence": ["S0007"]
+  },
+  {
+    "id": "Q006",
+    "question": "Who invented voice activity detection?",
+    "current_index": 8,
+    "answerable": false,
+    "evidence": []
+  },
+  {
+    "id": "Q007",
+    "question": "What year was speech recognition invented?",
+    "current_index": 8,
+    "answerable": false,
+    "evidence": []
+  }
+]

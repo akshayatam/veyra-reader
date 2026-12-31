@@ -1,11 +1,9 @@
-
 import argparse
 import json
 from pathlib import Path
 
 import sounddevice as sd
 from kokoro_mlx import KokoroTTS
-
 
 SENTENCES = [
     "Speech recognition converts spoken language into text.",
@@ -21,9 +19,7 @@ STATE_FILE = Path("outputs/reading_state.json")
 
 def save_position(index: int) -> None:
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATE_FILE.write_text(
-        json.dumps({"sentence_index": index}, indent=2)
-    )
+    STATE_FILE.write_text(json.dumps({"sentence_index": index}, indent=2))
 
 
 def load_position() -> int:
@@ -65,14 +61,11 @@ def main():
                 save_position(index)
 
                 print(
-                    f"\n[{index + 1}/{len(SENTENCES)}] "
-                    f"{sentence}",
+                    f"\n[{index + 1}/{len(SENTENCES)}] {sentence}",
                     flush=True,
                 )
 
-                result = tts.generate(
-                    sentence, voice=args.voice
-                )
+                result = tts.generate(sentence, voice=args.voice)
 
                 try:
                     sd.play(
@@ -87,16 +80,15 @@ def main():
 
                 except KeyboardInterrupt:
                     sd.stop()
-                    print(
-                        f"\n[PAUSED] Sentence {index + 1}"
-                    )
+                    print(f"\n[PAUSED] Sentence {index + 1}")
 
                 while True:
                     try:
-                        command = input(
-                            "[r]esume, [n]ext, "
-                            "[p]revious, [q]uit: "
-                        ).strip().lower()
+                        command = (
+                            input("[r]esume, [n]ext, [p]revious, [q]uit: ")
+                            .strip()
+                            .lower()
+                        )
                     except (KeyboardInterrupt, EOFError):
                         command = "q"
 

@@ -34,3 +34,13 @@ temp/
 
 # Local application state
 reading_state.json
+
+# Local document embedding caches
+.veyra-cache/
+embedding_cache/
+*.npz
+*.npy
+
+# Intermediate Phase 06 benchmark outputs
+reports/phase06/long_document/bm25_results.json
+reports/phase06/repeated/
