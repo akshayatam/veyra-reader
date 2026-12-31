@@ -13,10 +13,7 @@ ROOT = Path(__file__).resolve().parent
 
 DOCUMENT = ROOT / "fixtures/long_document.md"
 
-OUTPUT = (
-    ROOT.parent
-    / "reports/phase06/long_document/cache_results.json"
-)
+OUTPUT = ROOT.parent / "reports/phase06/long_document/cache_results.json"
 
 
 def measure_initialization(
@@ -47,59 +44,36 @@ def measure_initialization(
 def main():
     document = load_document(DOCUMENT)
 
-    embedder = OllamaEmbeddings(
-        model="embeddinggemma"
-    )
+    embedder = OllamaEmbeddings(model="embeddinggemma")
 
     # Temporary cache makes cold/warm comparisons
     # reproducible without deleting user data.
     with tempfile.TemporaryDirectory() as directory:
         cache = EmbeddingCache(Path(directory))
 
-        cold_retriever, cold = measure_initialization(
-            document, embedder, cache
-        )
+        cold_retriever, cold = measure_initialization(document, embedder, cache)
 
-        warm_retriever, warm = measure_initialization(
-            document, embedder, cache
-        )
+        warm_retriever, warm = measure_initialization(document, embedder, cache)
 
         # Verify the same document ranking.
-        question = (
-            "How can an application know I finished talking?"
-        )
+        question = "How can an application know I finished talking?"
 
-        cold_results = cold_retriever.search(
-            question, limit=5
-        )
+        cold_results = cold_retriever.search(question, limit=5)
 
-        warm_results = warm_retriever.search(
-            question, limit=5
-        )
+        warm_results = warm_retriever.search(question, limit=5)
 
-        cold_ids = [
-            segment.index
-            for segment, _ in cold_results
-        ]
+        cold_ids = [segment.index for segment, _ in cold_results]
 
-        warm_ids = [
-            segment.index
-            for segment, _ in warm_results
-        ]
+        warm_ids = [segment.index for segment, _ in warm_results]
 
         if cold_ids != warm_ids:
-            raise AssertionError(
-                "Cached retrieval ranking differs"
-            )
+            raise AssertionError("Cached retrieval ranking differs")
 
         if cold["cache_hit"] or not warm["cache_hit"]:
-            raise AssertionError(
-                "Unexpected cache hit/miss behavior"
-            )
+            raise AssertionError("Unexpected cache hit/miss behavior")
 
         speedup = (
-            cold["initialization_ms"]
-            / warm["initialization_ms"]
+            cold["initialization_ms"] / warm["initialization_ms"]
             if warm["initialization_ms"] > 0
             else None
         )

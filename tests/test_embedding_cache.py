@@ -30,7 +30,8 @@ def make_document(tmp_path, text=None):
     path = tmp_path / "article.md"
 
     path.write_text(
-        text or (
+        text
+        or (
             "## Speech Systems\n\n"
             "Speech recognition converts audio into text.\n\n"
             "The system stores reading progress."
@@ -63,9 +64,7 @@ def test_first_load_generates_embeddings(tmp_path):
     cache = EmbeddingCache(tmp_path / "cache")
     embedder = CountingEmbedder()
 
-    retriever = make_retriever(
-        document, embedder, cache
-    )
+    retriever = make_retriever(document, embedder, cache)
 
     assert not retriever.cache_hit
     assert embedder.calls == 1
@@ -99,13 +98,10 @@ def test_document_change_invalidates_cache(tmp_path):
 
     updated = make_document(
         tmp_path,
-        "## Speech Systems\n\n"
-        "Speech recognition processes voice recordings.",
+        "## Speech Systems\n\nSpeech recognition processes voice recordings.",
     )
 
-    retriever = make_retriever(
-        updated, embedder, cache
-    )
+    retriever = make_retriever(updated, embedder, cache)
 
     assert not retriever.cache_hit
     assert embedder.calls == 2
@@ -117,12 +113,16 @@ def test_model_change_invalidates_cache(tmp_path):
     embedder = CountingEmbedder()
 
     make_retriever(
-        document, embedder, cache,
+        document,
+        embedder,
+        cache,
         model="ollama:model-a",
     )
 
     retriever = make_retriever(
-        document, embedder, cache,
+        document,
+        embedder,
+        cache,
         model="ollama:model-b",
     )
 
@@ -136,12 +136,16 @@ def test_section_setting_invalidates_cache(tmp_path):
     embedder = CountingEmbedder()
 
     make_retriever(
-        document, embedder, cache,
+        document,
+        embedder,
+        cache,
         include_section=True,
     )
 
     retriever = make_retriever(
-        document, embedder, cache,
+        document,
+        embedder,
+        cache,
         include_section=False,
     )
 
@@ -156,15 +160,11 @@ def test_corrupted_cache_is_rebuilt(tmp_path):
 
     make_retriever(document, embedder, cache)
 
-    cache_file = next(
-        (tmp_path / "cache").glob("*.npz")
-    )
+    cache_file = next((tmp_path / "cache").glob("*.npz"))
 
     cache_file.write_bytes(b"not-a-valid-npz")
 
-    retriever = make_retriever(
-        document, embedder, cache
-    )
+    retriever = make_retriever(document, embedder, cache)
 
     assert not retriever.cache_hit
     assert embedder.calls == 2
@@ -183,9 +183,7 @@ def test_search_still_embeds_query(tmp_path):
 
     make_retriever(document, embedder, cache)
 
-    retriever = make_retriever(
-        document, embedder, cache
-    )
+    retriever = make_retriever(document, embedder, cache)
 
     assert embedder.calls == 1
 

@@ -24,9 +24,7 @@ class DenseRetriever:
             raise ValueError("batch_size must be positive")
 
         if cache is not None and not cache_model:
-            raise ValueError(
-                "cache_model is required when using a cache"
-            )
+            raise ValueError("cache_model is required when using a cache")
 
         self.document = document
         self.embedder = embedder
@@ -41,9 +39,7 @@ class DenseRetriever:
                 active_section = segment.text
                 texts.append(segment.text)
             elif include_section and active_section:
-                texts.append(
-                    f"{active_section}\n{segment.text}"
-                )
+                texts.append(f"{active_section}\n{segment.text}")
             else:
                 texts.append(segment.text)
 
@@ -64,16 +60,10 @@ class DenseRetriever:
         if vectors is None:
             batches = []
 
-            for start in range(
-                0, len(texts), batch_size
-            ):
-                batch = texts[
-                    start : start + batch_size
-                ]
+            for start in range(0, len(texts), batch_size):
+                batch = texts[start : start + batch_size]
 
-                batches.append(
-                    embedder.embed(batch)
-                )
+                batches.append(embedder.embed(batch))
 
             vectors = np.vstack(batches)
 
@@ -83,9 +73,7 @@ class DenseRetriever:
             or vectors.shape[1] == 0
             or not np.isfinite(vectors).all()
         ):
-            raise ValueError(
-                "Invalid document embedding matrix"
-            )
+            raise ValueError("Invalid document embedding matrix")
 
         norms = np.linalg.norm(
             vectors,
@@ -93,15 +81,10 @@ class DenseRetriever:
             keepdims=True,
         )
 
-        if (
-            not np.isfinite(norms).all()
-            or np.any(norms == 0)
-        ):
+        if not np.isfinite(norms).all() or np.any(norms == 0):
             raise ValueError("Invalid embedding norms")
 
-        self.vectors = (
-            vectors / norms
-        ).astype(np.float32)
+        self.vectors = (vectors / norms).astype(np.float32)
 
         # Only save freshly generated embeddings.
         if cache is not None and not self.cache_hit:

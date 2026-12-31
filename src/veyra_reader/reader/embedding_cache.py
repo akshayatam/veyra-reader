@@ -37,9 +37,7 @@ class EmbeddingCache:
             separators=(",", ":"),
         ).encode("utf-8")
 
-        text_digest = hashlib.sha256(
-            text_bytes
-        ).hexdigest()
+        text_digest = hashlib.sha256(text_bytes).hexdigest()
 
         identity = {
             "format": CACHE_FORMAT_VERSION,
@@ -56,9 +54,7 @@ class EmbeddingCache:
             separators=(",", ":"),
         ).encode("utf-8")
 
-        key = hashlib.sha256(
-            identity_bytes
-        ).hexdigest()
+        key = hashlib.sha256(identity_bytes).hexdigest()
 
         return self.directory / f"{key}.npz"
 
@@ -71,17 +67,13 @@ class EmbeddingCache:
         texts: list[str],
     ) -> NDArray[np.float32] | None:
         """Return cached vectors, or None on a miss/invalid cache."""
-        path = self._path(
-            document, model, include_section, texts
-        )
+        path = self._path(document, model, include_section, texts)
 
         if not path.is_file():
             return None
 
         try:
-            with np.load(
-                path, allow_pickle=False
-            ) as archive:
+            with np.load(path, allow_pickle=False) as archive:
                 vectors = np.asarray(
                     archive["vectors"],
                     dtype=np.float32,
@@ -99,9 +91,7 @@ class EmbeddingCache:
             if not np.isfinite(vectors).all():
                 return None
 
-            norms = np.linalg.norm(
-                vectors, axis=1
-            )
+            norms = np.linalg.norm(vectors, axis=1)
 
             if not np.isfinite(norms).all():
                 return None
@@ -144,16 +134,12 @@ class EmbeddingCache:
         ):
             raise ValueError("Invalid embedding matrix")
 
-        norms = np.linalg.norm(
-            matrix, axis=1
-        )
+        norms = np.linalg.norm(matrix, axis=1)
 
         if not np.isfinite(norms).all() or np.any(norms == 0):
             raise ValueError("Invalid embedding norms")
 
-        path = self._path(
-            document, model, include_section, texts
-        )
+        path = self._path(document, model, include_section, texts)
 
         self.directory.mkdir(
             parents=True,
@@ -185,10 +171,7 @@ class EmbeddingCache:
             os.replace(temporary_path, path)
 
         finally:
-            if (
-                temporary_path is not None
-                and temporary_path.exists()
-            ):
+            if temporary_path is not None and temporary_path.exists():
                 temporary_path.unlink()
 
         return path
