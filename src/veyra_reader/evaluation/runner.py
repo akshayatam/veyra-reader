@@ -28,11 +28,8 @@ def evaluate(
 
     retriever = BM25Retriever(document)
 
-    qa = (
-        DocumentQA(OllamaModel(model=model_name))
-        if model_name
-        else None
-    )
+    model = OllamaModel(model=model_name) if model_name else None
+    qa = DocumentQA(model) if model is not None else None
 
     records = []
 
@@ -88,6 +85,7 @@ def evaluate(
             try:
                 answer = qa.ask(question, context)
 
+                record["ollama_metrics"] = dict(model.last_metrics)
                 record["answer"] = answer.answer
                 record["citations"] = list(answer.citations)
                 record["supported"] = answer.supported
@@ -115,6 +113,9 @@ def evaluate(
             record["qa_ms"] = (
                 perf_counter() - started
             ) * 1000
+            record["estimated_total_ms"] = (
+                record["retrieval_ms"] + record["qa_ms"]
+            )
 
         records.append(record)
 

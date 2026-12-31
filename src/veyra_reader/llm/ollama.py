@@ -16,6 +16,7 @@ class OllamaModel:
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.last_metrics: dict[str, int | float] = {}
 
     def generate(
         self,
@@ -24,6 +25,8 @@ class OllamaModel:
         user: str,
         schema: dict[str, Any],
     ) -> dict[str, Any]:
+        self.last_metrics = {}
+
         payload = {
             "model": self.model,
             "stream": False,
@@ -74,6 +77,31 @@ class OllamaModel:
             ) from exc
 
         if not isinstance(parsed, dict):
-            raise RuntimeError("Expected a JSON object from the model.")
+            raise TypeError("Expected a JSON object from the model.")
+
+        # Capture performance metrics reported by Ollama.
+        metric_fields = (
+            "total_duration",
+            "load_duration",
+            "prompt_eval_duration",
+            "prompt_eval_count",
+            "eval_duration",
+            "eval_count",
+        )
+
+        self.last_metrics = {
+            field: result[field]
+            for field in metric_fields
+            if type(result.get(field)) is int
+        }
+
+        # Ollama reports durations in nanoseconds.
+        eval_duration = self.last_metrics.get("eval_duration", 0)
+        eval_count = self.last_metrics.get("eval_count", 0)
+
+        if eval_duration > 0:
+            self.last_metrics["tokens_per_second"] = (
+                eval_count / (eval_duration / 1_000_000_000)
+            )
 
         return parsed
