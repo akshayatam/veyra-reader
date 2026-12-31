@@ -1,4 +1,3 @@
-
 import argparse
 import subprocess
 import tempfile
@@ -13,7 +12,6 @@ import sounddevice as sd
 import torch
 from kokoro_mlx import KokoroTTS
 from silero_vad import load_silero_vad
-
 
 SAMPLE_RATE = 16000
 CHUNK_SIZE = 512
@@ -90,10 +88,7 @@ def capture_utterance(vad):
             else:
                 silence_samples += CHUNK_SIZE
 
-            duration = (
-                sum(len(part) for part in recording)
-                / SAMPLE_RATE
-            )
+            duration = sum(len(part) for part in recording) / SAMPLE_RATE
 
             finished = (
                 silence_samples / SAMPLE_RATE >= END_SILENCE
@@ -118,9 +113,7 @@ def capture_utterance(vad):
 
 
 def save_wav(path, audio):
-    pcm = (
-        np.clip(audio, -1.0, 1.0) * 32767
-    ).astype("<i2")
+    pcm = (np.clip(audio, -1.0, 1.0) * 32767).astype("<i2")
 
     with wave.open(str(path), "wb") as wav:
         wav.setnchannels(1)
@@ -137,10 +130,14 @@ def transcribe(audio):
         result = subprocess.run(
             [
                 str(WHISPER_BIN),
-                "-m", str(WHISPER_MODEL),
-                "-f", str(path),
-                "-l", "en",
-                "-t", "8",
+                "-m",
+                str(WHISPER_MODEL),
+                "-f",
+                str(path),
+                "-l",
+                "en",
+                "-t",
+                "8",
                 "-np",
                 "-nt",
             ],
@@ -207,7 +204,7 @@ def main():
                         voice=args.voice,
                         speed=args.speed,
                     )
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     print(f"TTS error: {exc}")
                     continue
 

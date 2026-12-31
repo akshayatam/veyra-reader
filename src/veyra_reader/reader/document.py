@@ -68,9 +68,12 @@ def extract_blocks(
         fence = re.match(r"^(`{3,}|~{3,})", stripped)
 
         if fence_marker is not None:
-            if fence and fence.group(1)[0] == fence_marker[0]:
-                if len(fence.group(1)) >= len(fence_marker):
-                    fence_marker = None
+            if (
+                fence
+                and fence.group(1)[0] == fence_marker[0]
+                and len(fence.group(1)) >= len(fence_marker)
+            ):
+                fence_marker = None
             continue
 
         if fence:

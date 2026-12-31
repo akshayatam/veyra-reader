@@ -4,15 +4,12 @@ from statistics import mean, median
 
 records = []
 
-for path in sorted(
-    Path("reports/phase06/repeated").glob("run_*.json")
-):
+for path in sorted(Path("reports/phase06/repeated").glob("run_*.json")):
     data = json.loads(path.read_text())
     records.extend(data["records"])
 
-latencies = sorted(
-    record["qa_ms"] for record in records
-)
+latencies = sorted(record["qa_ms"] for record in records)
+
 
 def percentile(values, p):
     index = (len(values) - 1) * p
@@ -20,10 +17,8 @@ def percentile(values, p):
     high = min(low + 1, len(values) - 1)
     fraction = index - low
 
-    return (
-        values[low] * (1 - fraction)
-        + values[high] * fraction
-    )
+    return values[low] * (1 - fraction) + values[high] * fraction
+
 
 print(f"Requests: {len(latencies)}")
 print(f"Mean: {mean(latencies):.2f} ms")

@@ -8,7 +8,6 @@ from veyra_reader.reader.dense_retrieval import DenseRetriever
 from veyra_reader.reader.document import load_document
 from veyra_reader.reader.embedding_cache import EmbeddingCache
 
-
 ROOT = Path(__file__).resolve().parent
 
 DOCUMENT = ROOT / "fixtures/long_document.md"

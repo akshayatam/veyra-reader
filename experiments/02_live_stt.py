@@ -1,12 +1,10 @@
-
 import argparse
 import re
 import subprocess
-from pathlib import Path
-
 import time
 from collections import deque
 from difflib import SequenceMatcher
+from pathlib import Path
 
 WHISPER_DIR = Path.home() / "development/whisper.cpp"
 
@@ -16,11 +14,8 @@ TIMESTAMP_PATTERN = re.compile(
 )
 
 
-
 def normalize(text: str) -> str:
-    return " ".join(
-        text.lower().strip(" .,!?").split()
-    )
+    return " ".join(text.lower().strip(" .,!?").split())
 
 
 def is_duplicate(
@@ -36,9 +31,7 @@ def is_duplicate(
         recent.popleft()
 
     for _, previous in recent:
-        similarity = SequenceMatcher(
-            None, normalized, previous
-        ).ratio()
+        similarity = SequenceMatcher(None, normalized, previous).ratio()
 
         if similarity >= threshold:
             return True
@@ -61,12 +54,18 @@ def main():
 
     command = [
         str(binary),
-        "-m", str(model),
-        "-t", str(args.threads),
-        "--step", "0",
-        "--length", "30000",
-        "-vth", str(args.vad_threshold),
-        "-l", "en",
+        "-m",
+        str(model),
+        "-t",
+        str(args.threads),
+        "--step",
+        "0",
+        "--length",
+        "30000",
+        "-vth",
+        str(args.vad_threshold),
+        "-l",
+        "en",
     ]
 
     print("SpeechLab — Live STT", flush=True)
@@ -112,9 +111,7 @@ def main():
                 process.wait()
 
     if process.returncode not in (0, -15, None):
-        raise SystemExit(
-            f"Whisper exited with code {process.returncode}"
-        )
+        raise SystemExit(f"Whisper exited with code {process.returncode}")
 
 
 if __name__ == "__main__":

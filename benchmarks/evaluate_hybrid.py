@@ -10,27 +10,19 @@ from veyra_reader.reader.document import load_document
 from veyra_reader.reader.hybrid_retrieval import HybridRetriever
 from veyra_reader.reader.retrieval import BM25Retriever
 
-
 ROOT = Path(__file__).resolve().parent
 
 DOCUMENT = ROOT / "fixtures/long_document.md"
 QUESTIONS = ROOT / "long_document_questions.json"
 
-OUTPUT = (
-    ROOT.parent
-    / "reports/phase06/long_document/hybrid_results.json"
-)
+OUTPUT = ROOT.parent / "reports/phase06/long_document/hybrid_results.json"
 
 
 def evaluate() -> dict:
     document = load_document(DOCUMENT)
-    cases = json.loads(
-        QUESTIONS.read_text(encoding="utf-8")
-    )
+    cases = json.loads(QUESTIONS.read_text(encoding="utf-8"))
 
-    embedder = OllamaEmbeddings(
-        model="embeddinggemma"
-    )
+    embedder = OllamaEmbeddings(model="embeddinggemma")
 
     # Measure construction separately from query retrieval.
     indexing_started = perf_counter()
@@ -47,9 +39,7 @@ def evaluate() -> dict:
         include_section=True,
     )
 
-    indexing_ms = (
-        perf_counter() - indexing_started
-    ) * 1000
+    indexing_ms = (perf_counter() - indexing_started) * 1000
 
     hybrid = HybridRetriever(
         lexical=lexical,
@@ -58,10 +48,7 @@ def evaluate() -> dict:
         rank_window=len(document.segments),
     )
 
-    valid_ids = {
-        f"S{s.index:04d}"
-        for s in document.segments
-    }
+    valid_ids = {f"S{s.index:04d}" for s in document.segments}
 
     records = []
 
@@ -69,9 +56,7 @@ def evaluate() -> dict:
         gold = set(case["evidence"])
 
         if not gold <= valid_ids:
-            raise ValueError(
-                f"Invalid gold evidence: {case['id']}"
-            )
+            raise ValueError(f"Invalid gold evidence: {case['id']}")
 
         started = perf_counter()
 
@@ -80,14 +65,9 @@ def evaluate() -> dict:
             limit=len(document.segments),
         )
 
-        query_ms = (
-            perf_counter() - started
-        ) * 1000
+        query_ms = (perf_counter() - started) * 1000
 
-        ranked = [
-            f"S{segment.index:04d}"
-            for segment, _ in results
-        ]
+        ranked = [f"S{segment.index:04d}" for segment, _ in results]
 
         record = {
             "id": case["id"],
@@ -96,60 +76,32 @@ def evaluate() -> dict:
             "gold": sorted(gold),
             "top_5": ranked[:5],
             "query_ms": query_ms,
-            "scores": (
-                score_question(gold, ranked)
-                if gold
-                else {}
-            ),
+            "scores": (score_question(gold, ranked) if gold else {}),
         }
 
         records.append(record)
 
-    scored = [
-        record
-        for record in records
-        if record["scores"]
-    ]
+    scored = [record for record in records if record["scores"]]
 
     def average(metric: str, subset: list) -> float:
-        return mean(
-            record["scores"][metric]
-            for record in subset
-        )
+        return mean(record["scores"][metric] for record in subset)
 
     summary = {
         "document_segments": len(document.segments),
         "total_questions": len(records),
         "answerable_questions": len(scored),
         "indexing_ms": indexing_ms,
-        "mean_query_ms": mean(
-            record["query_ms"]
-            for record in records
-        ),
-        "recall_at_1": average(
-            "recall_at_1", scored
-        ),
-        "recall_at_3": average(
-            "recall_at_3", scored
-        ),
-        "recall_at_5": average(
-            "recall_at_5", scored
-        ),
-        "mrr": average(
-            "reciprocal_rank", scored
-        ),
+        "mean_query_ms": mean(record["query_ms"] for record in records),
+        "recall_at_1": average("recall_at_1", scored),
+        "recall_at_3": average("recall_at_3", scored),
+        "recall_at_5": average("recall_at_5", scored),
+        "mrr": average("reciprocal_rank", scored),
     }
 
     for category in ("exact", "paraphrase"):
-        subset = [
-            record
-            for record in scored
-            if record["category"] == category
-        ]
+        subset = [record for record in scored if record["category"] == category]
 
-        summary[f"{category}_recall_at_5"] = average(
-            "recall_at_5", subset
-        )
+        summary[f"{category}_recall_at_5"] = average("recall_at_5", subset)
 
     return {
         "strategy": "hybrid_rrf",

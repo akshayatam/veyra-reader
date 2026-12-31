@@ -3,7 +3,6 @@ from pathlib import Path
 
 from veyra_reader.reader.document import load_document
 
-
 ROOT = Path(__file__).resolve().parent
 
 DOCUMENT_PATH = ROOT / "fixtures/long_document.md"
@@ -155,8 +154,7 @@ def generate() -> tuple[Path, Path]:
         )
 
     DOCUMENT_PATH.write_text(
-        "# Veyra Technical Systems\n\n" +
-        "\n\n".join(sections) + "\n",
+        "# Veyra Technical Systems\n\n" + "\n\n".join(sections) + "\n",
         encoding="utf-8",
     )
 
@@ -171,43 +169,42 @@ def generate() -> tuple[Path, Path]:
 
         if len(matches) != 1:
             raise ValueError(
-                f"Expected one evidence segment for {topic}, "
-                f"found {len(matches)}"
+                f"Expected one evidence segment for {topic}, found {len(matches)}"
             )
 
         return matches[0]
 
     questions = []
 
-    for number, (topic, _fact, question) in enumerate(
-        TOPICS, start=1
-    ):
-        questions.append({
-            "id": f"E{number:03d}",
-            "category": "exact",
-            "question": question,
-            "evidence": [evidence_id(topic)],
-        })
+    for number, (topic, _fact, question) in enumerate(TOPICS, start=1):
+        questions.append(
+            {
+                "id": f"E{number:03d}",
+                "category": "exact",
+                "question": question,
+                "evidence": [evidence_id(topic)],
+            }
+        )
 
-    for number, (topic, question) in enumerate(
-        PARAPHRASES, start=1
-    ):
-        questions.append({
-            "id": f"P{number:03d}",
-            "category": "paraphrase",
-            "question": question,
-            "evidence": [evidence_id(topic)],
-        })
+    for number, (topic, question) in enumerate(PARAPHRASES, start=1):
+        questions.append(
+            {
+                "id": f"P{number:03d}",
+                "category": "paraphrase",
+                "question": question,
+                "evidence": [evidence_id(topic)],
+            }
+        )
 
-    for number, question in enumerate(
-        UNANSWERABLE, start=1
-    ):
-        questions.append({
-            "id": f"U{number:03d}",
-            "category": "unanswerable",
-            "question": question,
-            "evidence": [],
-        })
+    for number, question in enumerate(UNANSWERABLE, start=1):
+        questions.append(
+            {
+                "id": f"U{number:03d}",
+                "category": "unanswerable",
+                "question": question,
+                "evidence": [],
+            }
+        )
 
     QUESTIONS_PATH.write_text(
         json.dumps(questions, indent=2),

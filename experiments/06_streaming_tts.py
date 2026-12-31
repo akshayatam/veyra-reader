@@ -1,10 +1,8 @@
-
 import argparse
 import threading
 import time
 
 from kokoro_mlx import KokoroTTS
-
 
 PASSAGE = """
 Speech recognition systems convert spoken language into text.

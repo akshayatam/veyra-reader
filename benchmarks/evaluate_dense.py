@@ -8,16 +8,12 @@ from veyra_reader.llm.embeddings import OllamaEmbeddings
 from veyra_reader.reader.dense_retrieval import DenseRetriever
 from veyra_reader.reader.document import load_document
 
-
 ROOT = Path(__file__).resolve().parent
 
 DOCUMENT = ROOT / "fixtures/long_document.md"
 QUESTIONS = ROOT / "long_document_questions.json"
 
-OUTPUT = (
-    ROOT.parent
-    / "reports/phase06/long_document/dense_results.json"
-)
+OUTPUT = ROOT.parent / "reports/phase06/long_document/dense_results.json"
 
 
 def evaluate() -> dict:
@@ -37,10 +33,7 @@ def evaluate() -> dict:
 
     indexing_ms = (perf_counter() - started) * 1000
 
-    valid_ids = {
-        f"S{s.index:04d}"
-        for s in document.segments
-    }
+    valid_ids = {f"S{s.index:04d}" for s in document.segments}
 
     records = []
 
@@ -48,9 +41,7 @@ def evaluate() -> dict:
         gold = set(case["evidence"])
 
         if not gold <= valid_ids:
-            raise ValueError(
-                f"Invalid evidence labels: {case['id']}"
-            )
+            raise ValueError(f"Invalid evidence labels: {case['id']}")
 
         started = perf_counter()
 
@@ -61,10 +52,7 @@ def evaluate() -> dict:
 
         query_ms = (perf_counter() - started) * 1000
 
-        ranked = [
-            f"S{s.index:04d}"
-            for s, _score in matches
-        ]
+        ranked = [f"S{s.index:04d}" for s, _score in matches]
 
         record = {
             "id": case["id"],
@@ -73,33 +61,22 @@ def evaluate() -> dict:
             "gold": sorted(gold),
             "top_5": ranked[:5],
             "query_ms": query_ms,
-            "scores": (
-                score_question(gold, ranked)
-                if gold else {}
-            ),
+            "scores": (score_question(gold, ranked) if gold else {}),
         }
 
         records.append(record)
 
-    scored = [
-        r for r in records
-        if r["scores"]
-    ]
+    scored = [r for r in records if r["scores"]]
 
     def average(metric: str, subset: list) -> float:
-        return mean(
-            r["scores"][metric]
-            for r in subset
-        )
+        return mean(r["scores"][metric] for r in subset)
 
     summary = {
         "document_segments": len(document.segments),
         "total_questions": len(records),
         "answerable_questions": len(scored),
         "indexing_ms": indexing_ms,
-        "mean_query_ms": mean(
-            r["query_ms"] for r in records
-        ),
+        "mean_query_ms": mean(r["query_ms"] for r in records),
         "recall_at_1": average("recall_at_1", scored),
         "recall_at_3": average("recall_at_3", scored),
         "recall_at_5": average("recall_at_5", scored),
@@ -107,14 +84,9 @@ def evaluate() -> dict:
     }
 
     for category in ("exact", "paraphrase"):
-        subset = [
-            r for r in scored
-            if r["category"] == category
-        ]
+        subset = [r for r in scored if r["category"] == category]
 
-        summary[f"{category}_recall_at_5"] = average(
-            "recall_at_5", subset
-        )
+        summary[f"{category}_recall_at_5"] = average("recall_at_5", subset)
 
     return {
         "strategy": "dense_embeddinggemma_section",
@@ -128,9 +100,7 @@ def evaluate() -> dict:
 def main() -> None:
     result = evaluate()
 
-    OUTPUT.parent.mkdir(
-        parents=True, exist_ok=True
-    )
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     OUTPUT.write_text(
         json.dumps(result, indent=2),

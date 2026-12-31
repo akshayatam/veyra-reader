@@ -1,9 +1,7 @@
-
 import time
+from importlib.machinery import SourceFileLoader
 
 from kokoro_mlx import KokoroTTS
-
-from importlib.machinery import SourceFileLoader
 
 module = SourceFileLoader(
     "streaming_experiment",
@@ -34,10 +32,7 @@ def main():
             if chunks == 1:
                 print(f"First chunk: {elapsed:.3f}s")
 
-            print(
-                f"Chunk {chunks}: "
-                f"{len(chunk) / 24000:.2f}s audio"
-            )
+            print(f"Chunk {chunks}: {len(chunk) / 24000:.2f}s audio")
 
         total = time.perf_counter() - started
 
