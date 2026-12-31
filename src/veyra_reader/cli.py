@@ -36,6 +36,38 @@ def read_document(args: argparse.Namespace) -> None:
         )
 
 
+def show_context(args: argparse.Namespace) -> None:
+    from veyra_reader.reader.context import (
+        build_reading_context,
+    )
+    from veyra_reader.reader.state import ReadingStateStore
+
+    document = load_document(args.document)
+
+    state_path = Path.home() / ".local/share/veyra-reader/reading_state.json"
+
+    store = ReadingStateStore(state_path)
+    index = store.load(document)
+
+    if index == len(document.segments):
+        print("Document completed. Use --at to inspect a specific segment.")
+
+        if args.at is None:
+            return
+
+    if args.at is not None:
+        index = args.at - 1
+
+    context = build_reading_context(
+        document,
+        index,
+        before=args.before,
+        after=args.after,
+    )
+
+    print(context.to_prompt())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="veyra-reader",
@@ -72,13 +104,39 @@ def main() -> None:
         action="store_true",
     )
 
+    context_parser = subparsers.add_parser(
+        "context",
+        help="Inspect context around the reading position",
+    )
+
+    context_parser.add_argument("document")
+
+    context_parser.add_argument(
+        "--at",
+        type=int,
+        default=None,
+        help="One-based segment number",
+    )
+
+    context_parser.add_argument(
+        "--before",
+        type=int,
+        default=2,
+    )
+
+    context_parser.add_argument(
+        "--after",
+        type=int,
+        default=2,
+    )
+
     # Preserve the old CLI syntax:
     # veyra-reader samples/example.md
     argv = sys.argv[1:]
 
     if (
         argv
-        and argv[0] not in {"inspect", "read", "-h", "--help"}
+        and argv[0] not in {"inspect", "read", "context", "-h", "--help"}
         and not argv[0].startswith("-")
     ):
         argv = ["inspect", *argv]
@@ -93,6 +151,12 @@ def main() -> None:
             parser.error("--speed must be positive")
 
         read_document(args)
+
+    elif args.command == "context":
+        if args.before < 0 or args.after < 0:
+            parser.error("--before and --after must be non-negative")
+
+        show_context(args)
 
 
 if __name__ == "__main__":

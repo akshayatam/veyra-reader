@@ -2,6 +2,9 @@ import re
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+from typing import Literal
+
+SegmentKind = Literal["heading", "paragraph"]
 
 
 @dataclass(frozen=True)
@@ -9,6 +12,13 @@ class Segment:
     index: int
     paragraph_index: int
     text: str
+    kind: SegmentKind = "paragraph"
+
+
+@dataclass(frozen=True)
+class DocumentBlock:
+    text: str
+    kind: SegmentKind
 
 
 @dataclass(frozen=True)
@@ -25,40 +35,63 @@ def split_sentences(text: str) -> list[str]:
     return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
 
 
-def extract_paragraphs(
+def extract_blocks(
     content: str,
     suffix: str,
-) -> list[str]:
-    """Extract readable paragraphs from Markdown or TXT."""
+) -> list[DocumentBlock]:
+    """Extract headings and prose in document order."""
     if suffix == ".txt":
         return [
-            paragraph.strip()
-            for paragraph in re.split(r"\n\s*\n", content)
-            if paragraph.strip()
+            DocumentBlock(text=p.strip(), kind="paragraph")
+            for p in re.split(r"\n\s*\n", content)
+            if p.strip()
         ]
 
-    paragraphs = []
-    buffer = []
-    in_code_block = False
+    blocks: list[DocumentBlock] = []
+    buffer: list[str] = []
+    fence_marker: str | None = None
 
-    def flush():
+    def flush() -> None:
         if buffer:
-            paragraphs.append(" ".join(buffer))
+            blocks.append(
+                DocumentBlock(
+                    text=" ".join(buffer),
+                    kind="paragraph",
+                )
+            )
             buffer.clear()
 
     for line in content.splitlines():
         stripped = line.strip()
 
-        if stripped.startswith(("```", "~~~")):
-            flush()
-            in_code_block = not in_code_block
+        # Fenced code blocks should not be narrated.
+        fence = re.match(r"^(`{3,}|~{3,})", stripped)
+
+        if fence_marker is not None:
+            if fence and fence.group(1)[0] == fence_marker[0]:
+                if len(fence.group(1)) >= len(fence_marker):
+                    fence_marker = None
             continue
 
-        if in_code_block:
+        if fence:
+            flush()
+            fence_marker = fence.group(1)
             continue
 
         if not stripped:
             flush()
+            continue
+
+        heading = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", stripped)
+
+        if heading:
+            flush()
+            blocks.append(
+                DocumentBlock(
+                    text=heading.group(1),
+                    kind="heading",
+                )
+            )
             continue
 
         if re.match(r"^\[[^\]]+\]:\s+\S+", stripped):
@@ -67,7 +100,6 @@ def extract_paragraphs(
         if stripped.startswith("<"):
             continue
 
-        stripped = re.sub(r"^#{1,6}\s+", "", stripped)
         stripped = re.sub(r"^>\s?", "", stripped)
         stripped = re.sub(r"^[-*+]\s+", "", stripped)
         stripped = re.sub(r"^\d+[.)]\s+", "", stripped)
@@ -84,7 +116,15 @@ def extract_paragraphs(
             buffer.append(stripped)
 
     flush()
-    return paragraphs
+    return blocks
+
+
+def extract_paragraphs(
+    content: str,
+    suffix: str,
+) -> list[str]:
+    """Compatibility wrapper for existing callers."""
+    return [block.text for block in extract_blocks(content, suffix)]
 
 
 def load_document(path: str | Path) -> Document:
@@ -114,20 +154,21 @@ def load_document(path: str | Path) -> Document:
         if match:
             title = match.group(1).strip()
 
-    paragraphs = extract_paragraphs(
+    blocks = extract_blocks(
         normalized,
         source.suffix.lower(),
     )
 
     segments = []
 
-    for paragraph_index, paragraph in enumerate(paragraphs):
-        for sentence in split_sentences(paragraph):
+    for paragraph_index, block in enumerate(blocks):
+        for sentence in split_sentences(block.text):
             segments.append(
                 Segment(
                     index=len(segments),
                     paragraph_index=paragraph_index,
                     text=sentence,
+                    kind=block.kind,
                 )
             )
 
